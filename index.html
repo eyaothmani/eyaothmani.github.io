@@ -119,6 +119,11 @@ figcaption{font-size:15px;color:var(--soft);margin-top:12px;padding-inline:22px}
 .demos{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .demos figure{margin:0}.demos figcaption{font-size:14px;font-weight:700;margin-top:8px;padding:0}
 .vid{background:var(--dark);border:2.5px solid var(--dark);border-radius:16px;padding:6px;box-shadow:5px 5px 0 var(--dark)}
+.live{margin:0}.live figcaption{font-size:14px;font-weight:700;margin-top:8px;padding:0}
+.live .vid{display:block;position:relative;text-decoration:none}
+.live img{display:block;width:100%;border-radius:10px;aspect-ratio:16/9;object-fit:cover;object-position:left top}
+.live span{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--coral);color:#fff;font-weight:700;padding:12px 20px;border-radius:999px;border:2.5px solid var(--dark);box-shadow:4px 4px 0 var(--dark);white-space:nowrap;transition:transform .2s}
+.live .vid:hover span{transform:scale(1.06)}
 .vid video{display:block;width:100%;border-radius:10px;aspect-ratio:16/11;object-fit:cover;object-position:top;background:#111}
 .p .tag{font-weight:700;font-size:14px;background:#fff;border:2px solid var(--dark);border-radius:999px;padding:4px 12px;align-self:start;width:max-content;max-width:100%}
 .p h3{font-size:clamp(23px,2.6vw,32px);margin-top:14px}
@@ -199,13 +204,13 @@ footer .blob{background:var(--sun);width:clamp(160px,22vw,300px);aspect-ratio:1;
       links: [["Code", gh + "parkinson-ppmi-longitudinal", true], ["Voir la démo", "#demo", false]]
     },
     {
-      color: "var(--sun)",
+      color: "var(--sun)", live: ["https://tyler-drag-opened-elephant.trycloudflare.com/", "assets/aid-live.jpg", "Application en ligne : photo, dimensions et style, puis 3 aménagements"],
       tag: "Computer vision · GenAI · binôme",
       title: "AI Interior Designer",
       text: "Photo d'une pièce + dimensions + préférences : 3 aménagements géométriquement valides, expliqués, chiffrés et rendus par IA. YOLO-seg fine-tuné sur ADE20K, Depth Anything V2, moteur de contraintes, agent LLM et rendu ControlNet.",
       chips: ["YOLO11-seg", "ONNX", "ControlNet", "FastAPI", "React", "DVC", "MLflow"],
       kpi: [["0,68", "mAP@50 boîtes sur le jeu de test"], ["20 Mo", "modèle ONNX FP16, même précision que FP32"]],
-      links: [["Code", gh + "ai-interior-designer", true]]
+      links: [["Code", gh + "ai-interior-designer", true], ["Démo live", "https://tyler-drag-opened-elephant.trycloudflare.com/", true]]
     },
     {
       color: "var(--mint)", demoId: "demo-rag",
@@ -242,11 +247,12 @@ footer .blob{background:var(--sun);width:clamp(160px,22vw,300px);aspect-ratio:1;
       <div class="chips">${p.chips.map(c => `<span>${esc(c)}</span>`).join("")}</div></div>`;
     const kpis = `<div class="kpis">${p.kpi.map(([v, l]) => `<div class="k"><b data-n="${esc(v)}">${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>`;
     const links = `<div class="links">${p.links.map(link).join("")}</div>`;
+    const live = p.live ? `<figure class="live"><a class="vid" href="${esc(p.live[0])}" target="_blank" rel="noopener"><img src="${esc(p.live[1])}" alt="Aperçu de l'application AI Interior Designer"><span>Ouvrir la démo live</span></a><figcaption>${esc(p.live[2])}</figcaption></figure>` : "";
     const demos = p.demos ? `<div class="demos" id="${esc(p.demoId)}">${p.demos.map(([src, poster, label]) =>
       `<figure><div class="vid"><video src="${esc(src)}" poster="${esc(poster)}" muted loop playsinline controls preload="none" aria-label="${esc(label)}"></video></div><figcaption>${esc(label)}</figcaption></figure>`).join("")}</div>` : "";
     return p.big
       ? `<article class="p big rv" style="background:${p.color}"><span class="shape"></span><div style="display:flex;flex-direction:column;gap:16px">${body}${links}</div>${kpis}${demos}</article>`
-      : `<article class="p rv" style="background:${p.color}"><span class="shape"></span>${body}${kpis}${demos}${links}</article>`;
+      : `<article class="p rv" style="background:${p.color}"><span class="shape"></span>${body}${kpis}${demos}${live}${links}</article>`;
   };
 
   const grid = document.getElementById("grid");
