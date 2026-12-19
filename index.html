@@ -206,16 +206,17 @@ footer .blob{background:var(--sun);width:clamp(160px,22vw,300px);aspect-ratio:1;
       links: [["Code", gh + "ai-interior-designer", true]]
     },
     {
-      color: "var(--mint)",
+      color: "var(--mint)", demoId: "demo-rag",
+      demos: [["assets/rag-demo.mp4", "assets/rag-demo.jpg", "Questions sur Python 3.11 / 3.12 : réponse citée, comparaison de versions, refus hors sujet"]],
       tag: "RAG · LLM · binôme",
       title: "Assistant RAG de la doc Python",
       text: "Répond sur la documentation Python 3.11 et 3.12, toujours depuis la bonne version, avec citations. Recherche hybride, routage avec LangGraph, serveur MCP, interface Streamlit et banc d'évaluation.",
       chips: ["LangGraph", "ChromaDB", "MCP", "Streamlit", "Groq / Bedrock"],
       kpi: [["0,98", "Recall@5 en recherche hybride"], ["0", "citation de la mauvaise version"]],
-      links: [["Code", gh + "python_projet_v", true]]
+      links: [["Code", gh + "python_projet_v", true], ["Voir la démo", "#demo-rag", false]]
     },
     {
-      color: "var(--pink)", big: true,
+      color: "var(--pink)", big: true, demoId: "demo-devops",
       demos: [
         ["assets/devops-slack.mp4", "assets/devops-slack.jpg", "Alarme CloudWatch, puis diagnostic de l'agent publié sur Slack"],
         ["assets/devops-grafana.mp4", "assets/devops-grafana.jpg", "Tableau de bord Grafana : MTTR, groundedness, coûts, garde-fous"]
@@ -239,11 +240,11 @@ footer .blob{background:var(--sun);width:clamp(160px,22vw,300px);aspect-ratio:1;
       <div class="chips">${p.chips.map(c => `<span>${esc(c)}</span>`).join("")}</div></div>`;
     const kpis = `<div class="kpis">${p.kpi.map(([v, l]) => `<div class="k"><b data-n="${esc(v)}">${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>`;
     const links = `<div class="links">${p.links.map(link).join("")}</div>`;
-    const demos = p.demos ? `<div class="demos" id="demo-devops">${p.demos.map(([src, poster, label]) =>
+    const demos = p.demos ? `<div class="demos" id="${esc(p.demoId)}">${p.demos.map(([src, poster, label]) =>
       `<figure><div class="vid"><video src="${esc(src)}" poster="${esc(poster)}" muted loop playsinline controls preload="none" aria-label="${esc(label)}"></video></div><figcaption>${esc(label)}</figcaption></figure>`).join("")}</div>` : "";
     return p.big
       ? `<article class="p big rv" style="background:${p.color}"><span class="shape"></span><div style="display:flex;flex-direction:column;gap:16px">${body}${links}</div>${kpis}${demos}</article>`
-      : `<article class="p rv" style="background:${p.color}"><span class="shape"></span>${body}${kpis}${links}</article>`;
+      : `<article class="p rv" style="background:${p.color}"><span class="shape"></span>${body}${kpis}${demos}${links}</article>`;
   };
 
   const grid = document.getElementById("grid");
