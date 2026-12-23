@@ -175,6 +175,16 @@ footer a{color:var(--soft)}
       links: [["Voir le code", gh + "parkinson-ppmi-longitudinal"], ["Voir la démo", "#demo"]]
     },
     {
+      wide: true, acc: "#6d5ae6", tint: "#ece9ff",
+      kind: "RAG · Sécurité du code · Full stack",
+      title: "Auditer un dépôt GitHub, preuves à l'appui.",
+      text: "Codii analyse un dépôt public : failles, défauts et carte des modules, avec pour chaque problème son explication et sa solution. Il répond aux questions sur le code en surlignant les lignes qui le prouvent, et vérifie le projet contre un cahier des charges en PDF. FastAPI, LangChain, Chroma et React.",
+      kpi: [["92 %", "de bons fichiers trouvés sur 38 questions de mise au point, contre 55 % en recherche simple"], ["134", "tests automatisés"], ["3", "dépôts utilisés pour mesurer la recherche"]],
+      demos: [["assets/codii-demo.mp4", "assets/codii-demo.jpg", "Audit, question sur le code, puis vérification d'un PDF de critères. Dépôts de démonstration, réponses du chat et verdicts préparés pour la vidéo.", "2/1"]],
+      id: "demo-codii",
+      links: [["Voir le code", gh + "codii"], ["Voir le dépôt analysé", gh + "reservation-salles"]]
+    },
+    {
       acc: "#d97706", tint: "#fff3d6",
       kind: "Computer vision · IA générative · en binôme",
       title: "AI Interior Designer.",
@@ -214,8 +224,8 @@ footer a{color:var(--soft)}
     `<a class="more" href="${esc(href)}"${isExt(href) ? ' target="_blank" rel="noopener"' : ""}>${esc(label)}</a>`;
 
   const media = p => {
-    const vids = (p.demos || []).map(([src, poster, cap]) =>
-      `<figure><div class="shot"><video src="${esc(src)}" poster="${esc(poster)}" muted loop playsinline controls preload="none" aria-label="${esc(cap)}"></video></div><figcaption>${esc(cap)}</figcaption></figure>`);
+    const vids = (p.demos || []).map(([src, poster, cap, ratio]) =>
+      `<figure><div class="shot"><video src="${esc(src)}" poster="${esc(poster)}" muted loop playsinline controls preload="none"${ratio ? ` style="aspect-ratio:${esc(ratio)}"` : ""} aria-label="${esc(cap)}"></video></div><figcaption>${esc(cap)}</figcaption></figure>`);
     if (p.live) vids.push(`<figure><a class="shot" href="${esc(p.live[0])}" target="_blank" rel="noopener"><img src="${esc(p.live[1])}" alt="Aperçu de l'application AI Interior Designer"><span class="play">Ouvrir la démo</span></a><figcaption>${esc(p.live[2])}</figcaption></figure>`);
     return vids.length ? `<div class="media"${p.id ? ` id="${esc(p.id)}"` : ""}>${vids.join("")}</div>` : "";
   };
