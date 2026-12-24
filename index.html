@@ -3,323 +3,366 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eya Othmani portfolio</title>
-<meta name="claude:search" content="Portfolio personnel d'une ingénieure en IA et data science, dans un style clair, professionnel et coloré : grand titre centré sur fond pastel, vidéo de démonstration, grille de projets en tuiles teintées d'une couleur par projet avec chiffres clés, vidéos et liens vers le code GitHub, stack technique et contact par email. Animations douces : formes colorées flottantes, titre qui change, bandeau de technologies et compteurs. Aussi appelé CV en ligne ou site GitHub Pages.">
-<meta name="description" content="Eya Othmani — ingénieure IA & Data Science. Deep learning, MLOps, RAG et agents LLM.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<title>Eya Othmani, ingénieure IA &amp; Data Science</title>
+<meta name="description" content="Eya Othmani, ingénieure IA &amp; Data Science. Deep learning, assistants RAG, agents LLM et MLOps, du dataset au déploiement.">
+<meta name="theme-color" content="#FCEFF1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23A3123A'/%3E%3Ccircle cx='11' cy='10' r='4' fill='%23fff' opacity='.7'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light;--bg:#fff;--alt:#f6f7fb;--ink:#14161f;--soft:#5b6072;--line:#e3e6ee;--link:#2456e6;--blue:#2456e6;--coral:#f0524f;--amber:#f59e0b;--teal:#0ea5a0;--violet:#6d5ae6}
+@font-face{font-family:Bricolage;src:url(assets/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Instrument;src:url(assets/fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--bg:#FCEFF1;--bg2:#F8DFE4;--card:#FFF9FA;--ink:#2B0713;--soft:#6B4450;--red:#A3123A;--line:#E9C5CD;--gut:max(20px,4vw);--strip:72px;--gap:8px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif;font-weight:600;margin:0;letter-spacing:-.015em;text-wrap:balance}
-p{text-wrap:pretty}
-a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
-.wrap{max-width:1024px;margin:0 auto;padding-inline:max(22px,4vw)}
-.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:980px;background:var(--blue);color:#fff;font-size:17px;font-weight:500;letter-spacing:-.01em}
-.pill:hover{background:#1c47c4;text-decoration:none}
-.more::after{content:"\00a0›";font-size:1.15em}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.tile.pre{opacity:1;transform:none}}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Instrument,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0;padding:0}
+h1,h2,.tt,dt{font-family:Bricolage,system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,84px)}
+p{text-wrap:pretty}ul{list-style:none}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1400px;margin:0 auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:20;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px}.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;border:0;white-space:nowrap}
+.btn:hover{background:var(--red)}[hidden]{display:none!important}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.alt:hover{background:var(--ink);color:#fff}
+
+header{position:fixed;inset:16px 0 auto;z-index:10;display:flex;justify-content:center;pointer-events:none}
+nav{pointer-events:auto;display:flex;gap:2px;padding:5px;border-radius:99px;background:rgba(255,249,250,.97);box-shadow:0 1px 0 var(--line),0 10px 30px rgba(110,20,45,.12)}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;text-decoration:none;font-size:16px;font-weight:500}
+nav a:hover{background:var(--bg2)}nav a[aria-current]{background:var(--ink);color:#fff}
+
+.hero{position:relative;height:100svh;min-height:640px;max-height:1100px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(24px,4.5vh,48px)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.labels a{position:absolute;top:0;left:0;translate:-50% 0;padding:10px 14px;border-radius:99px;font-weight:600;text-decoration:none;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.labels a:hover{background:var(--ink);color:#fff}
+.map .labels a{opacity:1;visibility:visible;transition-delay:.55s}
+.foot{position:relative;width:100%;display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px 48px;pointer-events:none}
+.foot>*{pointer-events:auto}
+h1{font-size:clamp(34px,4.6vw,66px)}
+.lead{margin-top:14px;max-width:52ch;color:var(--soft);font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+
+.about{padding-block:clamp(88px,12vw,170px)}
+.about .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(40px,8vw,130px);align-items:end}
+.about .big{font:600 clamp(26px,3.1vw,44px)/1.16 Bricolage,system-ui,sans-serif;letter-spacing:-.025em;margin-top:28px}
+.facts div{padding:16px 0;border-top:1px solid var(--line)}
+.facts dt{font:400 16px/1.4 Instrument,sans-serif;letter-spacing:0;color:var(--soft)}.facts dd{font-weight:600;font-size:18px}
+
+.projects{background:var(--bg2);padding-block:clamp(72px,9vw,130px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+.arrows{display:flex;gap:8px}.arrows button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);background:none;display:grid;place-items:center}
+.arrows button:hover{background:var(--ink);color:#fff}
+.stage{container-type:inline-size}
+.acc{display:flex;gap:var(--gap)}
+.p{flex:0 0 var(--strip);display:flex;overflow:hidden;border-radius:28px;background:var(--c);color:var(--t);transition:flex-basis .55s cubic-bezier(.3,.8,.25,1);scroll-margin-top:96px}
+.p.open{flex-basis:calc(100% - 4*(var(--strip) + var(--gap)))}
+.p h3{flex:none;width:var(--strip);display:flex}
+.strip{flex:1;border:0;background:none;color:inherit;padding:26px 0;display:flex;justify-content:center;align-items:flex-start;border-radius:28px}
+.strip span{writing-mode:vertical-rl;rotate:180deg;font:600 21px/1 Bricolage,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.strip:focus-visible,.p .btn:focus-visible,.p video:focus-visible,.seg button:focus-visible{outline-color:currentColor;outline-offset:-6px}
+.p:not(.open):hover .strip{background:color-mix(in srgb,var(--t) 14%,transparent)}
+.body{flex:none;width:calc(100cqw - 4*(var(--strip) + var(--gap)) - var(--strip));opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.open .body{opacity:1;visibility:visible;transition:opacity .35s .2s,visibility .35s .2s}
+.in{height:100%;padding:34px 36px 32px 8px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:30px 36px}
+.kind{font-size:16px;opacity:.86}
+.tt{font-size:clamp(28px,3cqw,42px);margin:10px 0 16px}
+.txt .btns{margin-top:22px}.txt .btn{padding:0 18px}
+.p .btn{background:var(--t);color:var(--c)}.p .btn+.btn{background:none;color:var(--t);box-shadow:inset 0 0 0 1.5px var(--t)}
+.p .btn:hover{opacity:.88}
+video,img{display:block;width:100%;height:auto;border-radius:16px;background:#fff}
+figcaption{margin-top:12px;font-size:15px;line-height:1.45;opacity:.88}
+.seg{display:inline-flex;padding:4px;border-radius:99px;margin-bottom:12px;box-shadow:inset 0 0 0 1.5px var(--t)}
+.seg button{min-height:40px;padding:0 18px;border:0;border-radius:99px;background:none;font-weight:600}.seg [aria-pressed=true]{background:var(--t);color:var(--c)}
+.p dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.p dt{font-size:clamp(34px,4.4cqw,58px);white-space:nowrap}.p dd{margin-top:8px;font-size:15px;line-height:1.4;max-width:34ch}
+
+.skills{padding-block:clamp(80px,10vw,150px)}
+.skills .intro{margin-top:18px;color:var(--soft);max-width:56ch}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 20px}
+.flt button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:500}
+.flt button:hover{border-color:var(--ink)}.flt [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.d{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}.pk{background:#A3123A}.co{background:#2B0713}.ai{background:#E8892B}.py{background:#1F5B47}.do{background:#F08FA6}
+.flt [aria-pressed=true] .co{background:#fff}
+.grp{display:grid;grid-template-columns:minmax(190px,1fr) 3.2fr;gap:20px 40px;padding:28px 0;border-top:1px solid var(--line)}
+.grp h3{font:600 22px/1.2 Bricolage,sans-serif;letter-spacing:-.015em}
+.grp ul{display:flex;flex-wrap:wrap;gap:12px 30px}
+.grp li{position:relative;display:inline-flex;align-items:center;gap:5px;font:500 clamp(21px,2vw,28px)/1.25 Bricolage,sans-serif;letter-spacing:-.015em;transition:opacity .25s}
+.grp li .d:first-of-type{margin-left:5px}
+.grp li.off{opacity:.22}
+
+.contact{position:relative;background:var(--red);color:#FFF4F5;padding-block:clamp(90px,12vw,180px) 36px}
+.contact h2{font-size:clamp(44px,8vw,124px);max-width:11ch}
+.mail{display:inline-block;margin-top:34px;font:600 clamp(22px,3vw,40px)/1.2 Bricolage,sans-serif;letter-spacing:-.02em;text-underline-offset:.18em;text-decoration-thickness:2px;overflow-wrap:anywhere}
+.contact .btns{margin-top:32px}.contact .btn{background:#FFF4F5;color:var(--red)}.contact .btn:hover{background:var(--ink);color:#fff}
+.contact :focus-visible{outline-color:#fff}
+.end{margin-top:clamp(70px,9vw,130px);font-size:15px;opacity:.9}
+
+@media (max-width:1180px){
+ .in{grid-template-columns:1fr;grid-template-rows:none;align-content:start}
+ .p dl{gap:20px}
+}
+@media (max-width:900px){
+ nav a{padding:0 13px;font-size:15px}
+ .foot{grid-template-columns:1fr}.lead{font-size:17px}
+ .about .wrap{grid-template-columns:1fr}
+ .foot .btn{padding:0 14px}.foot .btns{gap:8px}
+ .labels a{padding:6px 8px;font-size:15px}
+ .arrows{display:none}
+ .acc{flex-direction:column}
+ .p,.p.open{flex:none;flex-direction:column;border-radius:24px}
+ .p h3{width:100%}.strip{padding:20px 22px;justify-content:flex-start}.strip span{writing-mode:initial;rotate:none}
+ .body{width:100%;display:none}.open .body{display:block}
+ .in{padding:4px 22px 26px;gap:26px}
+ .txt .btn{flex:1 1 auto;justify-content:center}
+ .p dl{grid-template-columns:1fr;gap:18px}.p dt{font-size:40px}.p dd{margin-top:4px}
+ .grp{grid-template-columns:1fr;gap:16px}.grp ul{gap:10px 22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-
-<style>
-nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;flex-wrap:wrap}
-nav b{font-size:17px;font-weight:600;color:var(--ink)}
-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav ul a{display:block;color:var(--ink);opacity:.8;font-size:13px;padding:14px 10px}
-nav ul a:hover{opacity:1;text-decoration:none}
-</style>
-<nav aria-label="Navigation principale"><div class="wrap"><b>Eya Othmani</b><ul><li><a href="#projets">Projets</a></li><li><a href="#stack">Compétences</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
-
-<style>
-.hero{text-align:center;padding:clamp(56px,9vw,108px) 0 0;overflow:hidden;background:radial-gradient(60% 50% at 15% 10%,#ffe3dc 0,transparent 70%),radial-gradient(50% 45% at 85% 5%,#dbe6ff 0,transparent 70%),radial-gradient(55% 50% at 70% 60%,#d9f5ef 0,transparent 70%),radial-gradient(45% 40% at 25% 70%,#fff0cc 0,transparent 70%),#fff}
-.hero .status{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#0b6b4f;background:#dcfce7;border:1px solid #bbf0cf;padding:6px 14px;border-radius:980px;margin-bottom:18px}
-.hero .status::before{content:"";width:8px;height:8px;border-radius:50%;background:#16a34a}
-.hero h1{font-size:clamp(44px,7.4vw,80px);line-height:1.05;max-width:13em;margin:0 auto}
-.hero{position:relative}.hero .wrap,.hero .stage{position:relative;z-index:1}
-.orb{position:absolute;z-index:0;border-radius:50%;pointer-events:none;animation:float 16s ease-in-out infinite}
-.o1{width:clamp(220px,30vw,420px);aspect-ratio:1;background:radial-gradient(circle,#ffc9bd 0,transparent 68%);top:-60px;left:-80px}
-.o2{width:clamp(200px,28vw,380px);aspect-ratio:1;background:radial-gradient(circle,#bcd0ff 0,transparent 68%);top:20px;right:-70px;animation-delay:-5s}
-.o3{width:clamp(180px,24vw,320px);aspect-ratio:1;background:radial-gradient(circle,#b8f0e2 0,transparent 68%);top:46%;left:42%;animation-delay:-10s}
-@keyframes float{33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-30px,25px) scale(.95)}}
-.rot{display:inline-block;background:linear-gradient(90deg,#f0524f,#f59e0b,#0ea5a0,#2456e6,#f0524f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 10s linear infinite}
-.rot.swap{animation:hue 10s linear infinite,pop .55s cubic-bezier(.2,1.2,.4,1)}
-@keyframes hue{to{background-position:300% 0}}
-@keyframes pop{from{transform:translateY(.35em);opacity:0}}
-.hero p{font-size:clamp(19px,2vw,24px);line-height:1.33;color:var(--soft);max-width:34em;margin:20px auto 0;font-weight:500}
-.ctas{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.ctas a:not(.pill){font-size:19px}
-.stage{margin:clamp(44px,6vw,72px) auto 0;max-width:1100px;padding-inline:max(22px,3vw);transform-origin:50% 0;will-change:auto}
-.stage .frame{border-radius:24px;overflow:hidden;background:#fff;border:8px solid #fff;box-shadow:0 30px 80px -30px rgba(36,86,230,.35),0 0 0 1px var(--line)}
-.stage video{display:block;width:100%;aspect-ratio:1280/608;object-fit:cover}
-.stage figcaption{color:var(--soft);font-size:14px;margin-top:14px;padding-bottom:clamp(56px,8vw,96px)}
-</style>
-<header class="hero" id="top">
-  <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
-  <div class="wrap">
-    <span class="status">Ouverte aux opportunités en IA / GenAI</span>
-    <h1><span class="rot" id="rot">Des modèles d'IA</span> qui vont jusqu'en production.</h1>
-    <p>Eya Othmani, ingénieure IA &amp; Data Science. Deep learning, assistants RAG, agents LLM et MLOps, du dataset au déploiement.</p>
-    <div class="ctas">
-      <a class="pill" href="#projets">Voir les projets</a>
-      <a class="more" href="mailto:othmanieya00@gmail.com">Me contacter</a>
-    </div>
-  </div>
-  <figure class="stage" id="demo">
-    <div class="frame"><video src="assets/parkinson-demo.mp4" poster="assets/parkinson-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Démo du tableau de bord Parkinson PPMI"></video></div>
-    <figcaption>Démo : tableau de bord et assistant documentaire du projet Parkinson, servis par une API FastAPI. Patients fictifs.</figcaption>
-  </figure>
-</header>
-
-<style>
-#projets{background:var(--alt);padding:clamp(64px,9vw,120px) 0}
-.head{text-align:center;margin-bottom:clamp(36px,5vw,56px)}
-.head h2{font-size:clamp(38px,5.4vw,56px);line-height:1.07}
-.head p{color:var(--soft);font-size:clamp(17px,1.8vw,21px);margin:12px auto 0;max-width:32em}
-.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1240px;margin:0 auto;padding-inline:max(16px,2vw)}
-.tile{--acc:var(--blue);--tint:#eef3ff;background:linear-gradient(160deg,var(--tint) 0,#fff 55%);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:24px;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;gap:18px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(20,22,31,.25)}
-.tile.wide{grid-column:1/-1}
-.tile{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,opacity .7s}
-.tile:hover{transform:translateY(-6px);box-shadow:0 28px 50px -28px color-mix(in srgb,var(--acc) 60%,transparent)}
-.tile.pre{opacity:0;transform:translateY(40px)}
-.skills>div{transition:transform .25s}.skills>div:hover{transform:translateY(-4px)}
-.tile .kind{align-self:start;font-size:14px;font-weight:600;color:var(--acc);background:#fff;border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);padding:5px 12px;border-radius:980px}
-.tile a.more{color:var(--acc);font-weight:600}
-.k b{color:var(--acc)}
-.tile h3{font-size:clamp(30px,3.8vw,48px);line-height:1.08}
-.tile .sub{color:var(--soft);font-size:clamp(17px,1.5vw,19px);max-width:40em;margin:0}
-.links{display:flex;gap:26px;flex-wrap:wrap;font-size:17px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:22px 28px;margin-top:6px}
-.k b{display:block;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.k span{display:block;font-size:14px;color:var(--soft);margin-top:8px;max-width:18em}
-.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:auto;padding-top:8px}
-.media figure{margin:0}
-.shot{display:block;border-radius:16px;overflow:hidden;background:#fff;position:relative;border:1px solid var(--line);box-shadow:0 12px 30px -20px rgba(20,22,31,.35)}
-.shot video,.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top}
-.media figcaption{font-size:14px;color:var(--soft);margin-top:10px}
-.play{position:absolute;inset:auto auto 16px 16px;background:var(--acc);color:#fff;font-size:15px;font-weight:500;padding:9px 16px;border-radius:980px;backdrop-filter:blur(10px)}
-.shot:hover .play{filter:brightness(1.08)}
-@media(max-width:760px){.bento{grid-template-columns:minmax(0,1fr)}}
-</style>
-<div class="marq" aria-label="Technologies"><div id="marq"></div></div>
-<style>
-.marq{overflow:hidden;padding:18px 0;background:#fff;border-block:1px solid var(--line)}
-.marq div{display:flex;gap:14px;width:max-content;animation:slide 40s linear infinite}
-.marq:hover div{animation-play-state:paused}
-.marq span{font-size:15px;font-weight:600;padding:8px 16px;border-radius:980px;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
-@keyframes slide{to{transform:translateX(-50%)}}
-</style>
-<section id="projets">
-  <div class="wrap head"><h2>Projets</h2><p>Code, tests et CI pour chacun. Les chiffres viennent des évaluations sur jeu de test publiées dans les dépôts.</p></div>
-  <div class="bento" id="bento"></div>
+<a class="skip" href="#projets">Aller aux projets</a>
+<header><nav aria-label="Navigation principale">
+<a href="#profil">Profil</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#contact">Contact</a>
+</nav></header>
+<main>
+<section class="hero" id="accueil">
+<canvas aria-hidden="true"></canvas>
+<div class="labels" id="carte"><a href="#parkinson" tabindex="-1">Parkinson</a><a href="#codii" tabindex="-1">Codii</a><a href="#interior" tabindex="-1">AI Interior Designer</a><a href="#python" tabindex="-1">Doc Python</a><a href="#devops" tabindex="-1">Agent DevOps</a></div>
+<div class="wrap foot">
+<div><h1>Eya Othmani, ingénieure<br>IA &amp; Data Science</h1>
+<p class="lead">Deep learning, assistants RAG, agents LLM et MLOps, du dataset au déploiement.</p></div>
+<div class="btns"><button class="btn" id="morph" type="button">Voir mes cinq projets</button><a class="btn alt" href="#contact">Me contacter</a></div>
+</div>
 </section>
 
-<style>
-#stack{padding:clamp(64px,9vw,120px) 0}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:8px}
-.skills>div{background:var(--alt);border-radius:20px;padding:24px;border-left:4px solid var(--c)}
-.skills h3{font-size:19px;margin-bottom:8px;color:var(--ink)}
-.skills p{margin:0;color:var(--soft)}
-.edu{margin-top:clamp(44px,6vw,64px);padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px 32px;flex-wrap:wrap}
-.edu b{font-size:19px;font-weight:600}
-.edu span{color:var(--soft)}
-</style>
-<section id="stack"><div class="wrap">
-  <div class="head"><h2>Compétences</h2></div>
-  <div class="skills">
-    <div style="--c:var(--coral)"><h3>Deep learning &amp; ML</h3><p>PyTorch, YOLO, GRU / GRU-D, transfer learning, Diffusers, ControlNet, LightGBM, scikit-learn, statsmodels</p></div>
-    <div style="--c:var(--violet)"><h3>GenAI &amp; agents</h3><p>LangChain, LangGraph, RAG (FAISS, ChromaDB), MCP, Amazon Bedrock, Gemini, LoRA / PEFT</p></div>
-    <div style="--c:var(--teal)"><h3>MLOps &amp; DevOps</h3><p>MLflow, DVC, Docker, GitHub Actions, SonarQube, Terraform, AWS (Lambda, DynamoDB, SSM, S3)</p></div>
-    <div style="--c:var(--amber)"><h3>Données &amp; applications</h3><p>Python, SQL, Spark, Cassandra, Oracle, FastAPI, React / Vite, Streamlit</p></div>
-  </div>
-  <div class="edu"><b>Tek-Up, cycle ingénieur IA &amp; Data Science</b><span>5<sup>e</sup> année, 2026-2027</span></div>
+<section class="about" id="profil"><div class="wrap">
+<div><h2>Profil</h2>
+<p class="big">Je construis des projets d’IA complets : les données et le modèle, puis l’API, l’interface, les tests et le déploiement.</p></div>
+<dl class="facts">
+<div><dt>Formation</dt><dd>Tek-Up, cycle ingénieur IA &amp; Data Science</dd></div>
+<div><dt>Année</dt><dd>5e année, 2026-2027</dd></div>
+<div><dt>Recherche</dt><dd>Une opportunité en IA / GenAI</dd></div>
+</dl>
 </div></section>
 
-<style>
-#contact{background:linear-gradient(135deg,#2456e6 0,#0ea5a0 100%);color:#fff;text-align:center;padding:clamp(72px,10vw,132px) 0}
-#contact h2{font-size:clamp(38px,5.4vw,56px);line-height:1.07}
-#contact p{color:rgba(255,255,255,.85);font-size:clamp(17px,1.8vw,21px);margin:14px auto 0;max-width:30em}
-#contact .mail{display:inline-block;margin-top:26px;font-size:clamp(19px,2.4vw,26px);font-weight:600;color:#14161f;background:#fff;padding:14px 26px;border-radius:980px;overflow-wrap:anywhere}
-#contact .ctas a{color:#fff;font-weight:600}
-footer{font-size:12px;color:var(--soft);padding:22px 0;border-top:1px solid var(--line);background:var(--alt)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a{color:var(--soft)}
-</style>
-<section id="contact"><div class="wrap">
-  <h2>Travaillons ensemble.</h2>
-  <p>Je cherche une opportunité en IA / GenAI. Le plus simple est de m'écrire.</p>
-  <a class="mail" href="mailto:othmanieya00@gmail.com">othmanieya00@gmail.com</a>
-  <div class="ctas">
-    <a class="more" href="https://www.linkedin.com/in/eya-othmani" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="more" href="https://github.com/eyaothmani" target="_blank" rel="noopener">GitHub</a>
-  </div>
+<section class="projects" id="projets"><div class="wrap">
+<div class="head"><h2>Projets</h2><div class="arrows">
+<button type="button" data-d="-1" aria-label="Projet précédent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+<button type="button" data-d="1" aria-label="Projet suivant"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div>
+<div class="stage"><div class="acc">
+<article class="p open" id="parkinson" style="--c:#A3123A;--t:#FFF4F5">
+<h3><button type="button" class="strip" aria-expanded="true" aria-controls="b-parkinson"><span>Parkinson</span></button></h3>
+<div class="body" id="b-parkinson"><div class="in">
+<div class="txt"><p class="kind">Santé, deep learning et MLOps</p><p class="tt">Prévoir l’évolution de la maladie de Parkinson</p><p>Analyse longitudinale de la cohorte PPMI : où en est le patient, où sera-t-il, et quels facteurs cliniques, biologiques, d’imagerie et génétiques accélèrent la progression. Modèles mixtes, quatre modèles prédictifs dont des réseaux récurrents, API, tableau de bord et assistant RAG qui cite ses sources.</p><div class="btns"><a class="btn" href="https://github.com/eyaothmani/parkinson-ppmi-longitudinal" target="_blank" rel="noopener">Voir le code</a></div></div>
+<div class="media"><figure><video controls muted loop playsinline preload="none" width="1280" height="608" poster="assets/parkinson-poster.jpg" aria-label="Tableau de bord et assistant documentaire, servis par une API FastAPI. Patients fictifs."><source src="assets/parkinson-demo.mp4" type="video/mp4"></video><figcaption>Tableau de bord et assistant documentaire, servis par une API FastAPI. Patients fictifs.</figcaption></figure></div>
+<dl><div><dt>6,09</dt><dd>points d’erreur moyenne (GRU), contre 7,30 pour la persistance</dd></div><div><dt>1 741</dt><dd>patients et 13 206 visites</dd></div><div><dt>18 / 31</dt><dd>facteurs associés à la vitesse de progression</dd></div></dl>
+</div></div></article>
+<article class="p" id="codii" style="--c:#2B0713;--t:#FFF4F5">
+<h3><button type="button" class="strip" aria-expanded="false" aria-controls="b-codii"><span>Codii</span></button></h3>
+<div class="body" id="b-codii" inert><div class="in">
+<div class="txt"><p class="kind">RAG, sécurité du code et full stack</p><p class="tt">Auditer un dépôt GitHub, preuves à l’appui</p><p>Codii analyse un dépôt public : failles, défauts et carte des modules, avec pour chaque problème son explication et sa solution. Il répond aux questions sur le code en surlignant les lignes qui le prouvent, et vérifie le projet contre un cahier des charges en PDF. FastAPI, LangChain, Chroma et React.</p><div class="btns"><a class="btn" href="https://github.com/eyaothmani/codii" target="_blank" rel="noopener">Voir le code</a><a class="btn" href="https://github.com/eyaothmani/reservation-salles" target="_blank" rel="noopener">Voir le dépôt analysé</a></div></div>
+<div class="media"><figure><video controls muted loop playsinline preload="none" width="1920" height="960" poster="assets/codii-demo.jpg" aria-label="Audit, question sur le code, puis vérification d’un PDF de critères. Dépôts de démonstration, réponses du chat et verdicts préparés pour la vidéo."><source src="assets/codii-demo.mp4" type="video/mp4"></video><figcaption>Audit, question sur le code, puis vérification d’un PDF de critères. Dépôts de démonstration, réponses du chat et verdicts préparés pour la vidéo.</figcaption></figure></div>
+<dl><div><dt>92 %</dt><dd>de bons fichiers trouvés sur 38 questions de mise au point, contre 55 % en recherche simple</dd></div><div><dt>134</dt><dd>tests automatisés</dd></div><div><dt>3</dt><dd>dépôts utilisés pour mesurer la recherche</dd></div></dl>
+</div></div></article>
+<article class="p" id="interior" style="--c:#F2A154;--t:#2B0713">
+<h3><button type="button" class="strip" aria-expanded="false" aria-controls="b-interior"><span>AI Interior Designer</span></button></h3>
+<div class="body" id="b-interior" inert><div class="in">
+<div class="txt"><p class="kind">Computer vision et IA générative, en binôme</p><p class="tt">Aménager une pièce à partir d’une photo</p><p>AI Interior Designer : une photo, des dimensions, un style, et trois aménagements géométriquement valides, expliqués, chiffrés et rendus par IA. YOLO-seg fine-tuné sur ADE20K, Depth Anything V2, moteur de contraintes, agent LLM et ControlNet.</p><div class="btns"><a class="btn" href="https://tyler-drag-opened-elephant.trycloudflare.com/" target="_blank" rel="noopener">Essayer la démo</a></div></div>
+<div class="media"><figure><a href="https://tyler-drag-opened-elephant.trycloudflare.com/" target="_blank" rel="noopener"><img src="assets/aid-live.jpg" width="1280" height="600" loading="lazy" alt="Interface d’AI Interior Designer : photo de la pièce, dimensions, style et budget"></a><figcaption>Application en ligne. Disponible quand le serveur de démo tourne.</figcaption></figure></div>
+<dl><div><dt>0,68</dt><dd>mAP@50 sur le jeu de test</dd></div><div><dt>20 Mo</dt><dd>modèle ONNX FP16, même précision que FP32</dd></div></dl>
+</div></div></article>
+<article class="p" id="python" style="--c:#1F5B47;--t:#F3FBF6">
+<h3><button type="button" class="strip" aria-expanded="false" aria-controls="b-python"><span>Doc Python</span></button></h3>
+<div class="body" id="b-python" inert><div class="in">
+<div class="txt"><p class="kind">RAG et LLM, en binôme</p><p class="tt">La bonne doc Python, la bonne version</p><p>Un assistant qui répond sur la documentation Python 3.11 et 3.12, toujours depuis la bonne version, avec citations. Recherche hybride, routage LangGraph, serveur MCP et banc d’évaluation.</p><div class="btns"><a class="btn" href="https://github.com/eyaothmani/python_projet_v" target="_blank" rel="noopener">Voir le code</a></div></div>
+<div class="media"><figure><video controls muted loop playsinline preload="none" width="1094" height="732" poster="assets/rag-demo.jpg" aria-label="Réponse citée, comparaison de versions et refus hors sujet."><source src="assets/rag-demo.mp4" type="video/mp4"></video><figcaption>Réponse citée, comparaison de versions et refus hors sujet.</figcaption></figure></div>
+<dl><div><dt>0,98</dt><dd>Recall@5 en recherche hybride</dd></div><div><dt>0</dt><dd>citation de la mauvaise version</dd></div></dl>
+</div></div></article>
+<article class="p" id="devops" style="--c:#F3A9B8;--t:#2B0713">
+<h3><button type="button" class="strip" aria-expanded="false" aria-controls="b-devops"><span>Agent DevOps</span></button></h3>
+<div class="body" id="b-devops" inert><div class="in">
+<div class="txt"><p class="kind">AIOps, agents et AWS</p><p class="tt">Un agent DevOps qui répare les incidents</p><p>Sur alarme CloudWatch, l’agent diagnostique avec un LLM sur Amazon Bedrock, fait relire par un second modèle, puis corrige via SSM ou demande une validation humaine sur Slack. Garde-fous, suivi des coûts et indicateurs dans Grafana.</p><div class="btns"><a class="btn" href="https://github.com/eyaothmani/DevOps-agent" target="_blank" rel="noopener">Voir le code</a></div></div>
+<div class="media"><div class="seg" role="group" aria-label="Choisir la vidéo"><button type="button" aria-pressed="true" data-v="0">Slack</button><button type="button" aria-pressed="false" data-v="1">Grafana</button></div><figure><video controls muted loop playsinline preload="none" width="968" height="812" poster="assets/devops-slack.jpg" aria-label="Alarme CloudWatch, puis diagnostic de l’agent sur Slack."><source src="assets/devops-slack.mp4" type="video/mp4"></video><figcaption>Alarme CloudWatch, puis diagnostic de l’agent sur Slack.</figcaption></figure><figure hidden><video controls muted loop playsinline preload="none" width="1280" height="832" poster="assets/devops-grafana.jpg" aria-label="Tableau de bord Grafana : MTTR, groundedness, coûts, garde-fous."><source src="assets/devops-grafana.mp4" type="video/mp4"></video><figcaption>Tableau de bord Grafana : MTTR, groundedness, coûts, garde-fous.</figcaption></figure></div>
+<dl><div><dt>468</dt><dd>tests automatisés</dd></div><div><dt>85 %</dt><dd>de couverture de code</dd></div></dl>
+</div></div></article>
+</div></div>
 </div></section>
-<footer><div class="wrap"><span>© 2026 Eya Othmani</span><span><a href="#top">Haut de page</a></span></div></footer>
 
+<section class="skills" id="competences"><div class="wrap">
+<h2>Compétences</h2>
+<p class="intro">Chaque point de couleur correspond à un projet. Choisissez un projet pour voir les outils qu’il utilise.</p>
+<div class="flt" role="group" aria-label="Filtrer les outils par projet"><button type="button" data-k="pk" aria-pressed="false"><i class="d pk"></i>Parkinson</button><button type="button" data-k="co" aria-pressed="false"><i class="d co"></i>Codii</button><button type="button" data-k="ai" aria-pressed="false"><i class="d ai"></i>AI Interior Designer</button><button type="button" data-k="py" aria-pressed="false"><i class="d py"></i>Doc Python</button><button type="button" data-k="do" aria-pressed="false"><i class="d do"></i>Agent DevOps</button></div>
+<div class="grp"><h3>Deep learning et ML</h3><ul><li data-p="pk">PyTorch<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="ai">YOLO<i class="d ai"></i><span class="sr"> (utilisé dans : AI Interior Designer)</span></li><li data-p="pk">GRU et GRU-D<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="ai">Transfer learning<i class="d ai"></i><span class="sr"> (utilisé dans : AI Interior Designer)</span></li><li data-p="">Diffusers</li><li data-p="ai">ControlNet<i class="d ai"></i><span class="sr"> (utilisé dans : AI Interior Designer)</span></li><li data-p="pk">LightGBM<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="pk">scikit-learn<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="pk">statsmodels<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li></ul></div><div class="grp"><h3>GenAI et agents</h3><ul><li data-p="pk co py">LangChain<i class="d pk"></i><i class="d co"></i><i class="d py"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Doc Python)</span></li><li data-p="py do">LangGraph<i class="d py"></i><i class="d do"></i><span class="sr"> (utilisé dans : Doc Python, Agent DevOps)</span></li><li data-p="pk co py">RAG<i class="d pk"></i><i class="d co"></i><i class="d py"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Doc Python)</span></li><li data-p="pk">FAISS<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="co py">ChromaDB<i class="d co"></i><i class="d py"></i><span class="sr"> (utilisé dans : Codii, Doc Python)</span></li><li data-p="py">MCP<i class="d py"></i><span class="sr"> (utilisé dans : Doc Python)</span></li><li data-p="py do">Amazon Bedrock<i class="d py"></i><i class="d do"></i><span class="sr"> (utilisé dans : Doc Python, Agent DevOps)</span></li><li data-p="co">Gemini<i class="d co"></i><span class="sr"> (utilisé dans : Codii)</span></li><li data-p="">LoRA et PEFT</li></ul></div><div class="grp"><h3>MLOps et DevOps</h3><ul><li data-p="pk">MLflow<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="pk">DVC<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="pk co do">Docker<i class="d pk"></i><i class="d co"></i><i class="d do"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Agent DevOps)</span></li><li data-p="pk co py do">GitHub Actions<i class="d pk"></i><i class="d co"></i><i class="d py"></i><i class="d do"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Doc Python, Agent DevOps)</span></li><li data-p="do">SonarQube<i class="d do"></i><span class="sr"> (utilisé dans : Agent DevOps)</span></li><li data-p="do">Terraform<i class="d do"></i><span class="sr"> (utilisé dans : Agent DevOps)</span></li><li data-p="do">AWS Lambda<i class="d do"></i><span class="sr"> (utilisé dans : Agent DevOps)</span></li><li data-p="do">DynamoDB<i class="d do"></i><span class="sr"> (utilisé dans : Agent DevOps)</span></li><li data-p="do">SSM<i class="d do"></i><span class="sr"> (utilisé dans : Agent DevOps)</span></li><li data-p="">S3</li></ul></div><div class="grp"><h3>Données et applications</h3><ul><li data-p="pk co ai py do">Python<i class="d pk"></i><i class="d co"></i><i class="d ai"></i><i class="d py"></i><i class="d do"></i><span class="sr"> (utilisé dans : Parkinson, Codii, AI Interior Designer, Doc Python, Agent DevOps)</span></li><li data-p="">SQL</li><li data-p="">Spark</li><li data-p="">Cassandra</li><li data-p="">Oracle</li><li data-p="pk co do">FastAPI<i class="d pk"></i><i class="d co"></i><i class="d do"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Agent DevOps)</span></li><li data-p="co">React et Vite<i class="d co"></i><span class="sr"> (utilisé dans : Codii)</span></li><li data-p="py">Streamlit<i class="d py"></i><span class="sr"> (utilisé dans : Doc Python)</span></li></ul></div>
+</div></section>
+</main>
+<footer class="contact" id="contact"><div class="wrap">
+<h2>Je cherche une opportunité en IA / GenAI.</h2>
+<a class="mail" href="mailto:othmanieya00@gmail.com">othmanieya00@gmail.com</a>
+<div class="btns"><a class="btn" href="https://www.linkedin.com/in/eya-othmani" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/eyaothmani" target="_blank" rel="noopener">GitHub</a></div>
+<p class="end">Eya Othmani, 2026</p>
+</div></footer>
 <script>
-{
-  const gh = "https://github.com/eyaothmani/";
-  const projects = [
-    {
-      wide: true, acc: "#e5484d", tint: "#ffe9e6",
-      kind: "Santé · Deep learning · MLOps",
-      title: "Prévoir l'évolution de la maladie de Parkinson.",
-      text: "Analyse longitudinale de la cohorte PPMI : où en est le patient, où sera-t-il, et quels facteurs cliniques, biologiques, d'imagerie et génétiques accélèrent la progression. Modèles mixtes, quatre modèles prédictifs dont des réseaux récurrents, API, tableau de bord et assistant RAG qui cite ses sources.",
-      kpi: [["6,09", "points d'erreur moyenne (GRU), contre 7,30 pour la persistance"], ["1 741", "patients et 13 206 visites"], ["18 / 31", "facteurs associés à la vitesse de progression"]],
-      links: [["Voir le code", gh + "parkinson-ppmi-longitudinal"], ["Voir la démo", "#demo"]]
-    },
-    {
-      wide: true, acc: "#6d5ae6", tint: "#ece9ff",
-      kind: "RAG · Sécurité du code · Full stack",
-      title: "Auditer un dépôt GitHub, preuves à l'appui.",
-      text: "Codii analyse un dépôt public : failles, défauts et carte des modules, avec pour chaque problème son explication et sa solution. Il répond aux questions sur le code en surlignant les lignes qui le prouvent, et vérifie le projet contre un cahier des charges en PDF. FastAPI, LangChain, Chroma et React.",
-      kpi: [["92 %", "de bons fichiers trouvés sur 38 questions de mise au point, contre 55 % en recherche simple"], ["134", "tests automatisés"], ["3", "dépôts utilisés pour mesurer la recherche"]],
-      demos: [["assets/codii-demo.mp4", "assets/codii-demo.jpg", "Audit, question sur le code, puis vérification d'un PDF de critères. Dépôts de démonstration, réponses du chat et verdicts préparés pour la vidéo.", "2/1"]],
-      id: "demo-codii",
-      links: [["Voir le code", gh + "codii"], ["Voir le dépôt analysé", gh + "reservation-salles"]]
-    },
-    {
-      acc: "#d97706", tint: "#fff3d6",
-      kind: "Computer vision · IA générative · en binôme",
-      title: "AI Interior Designer.",
-      text: "Une photo, des dimensions, un style : trois aménagements géométriquement valides, expliqués, chiffrés et rendus par IA. YOLO-seg fine-tuné sur ADE20K, Depth Anything V2, moteur de contraintes, agent LLM et ControlNet.",
-      kpi: [["0,68", "mAP@50 sur le jeu de test"], ["20 Mo", "modèle ONNX FP16, même précision que FP32"]],
-      live: ["https://tyler-drag-opened-elephant.trycloudflare.com/", "assets/aid-live.jpg", "Application en ligne. Disponible quand le serveur de démo tourne."],
-      links: [["Voir le code", gh + "ai-interior-designer"], ["Essayer la démo", "https://tyler-drag-opened-elephant.trycloudflare.com/"]]
-    },
-    {
-      acc: "#0e9488", tint: "#dcf7f1",
-      kind: "RAG · LLM · en binôme",
-      title: "La bonne doc Python, la bonne version.",
-      text: "Un assistant qui répond sur la documentation Python 3.11 et 3.12, toujours depuis la bonne version, avec citations. Recherche hybride, routage LangGraph, serveur MCP et banc d'évaluation.",
-      kpi: [["0,98", "Recall@5 en recherche hybride"], ["0", "citation de la mauvaise version"]],
-      demos: [["assets/rag-demo.mp4", "assets/rag-demo.jpg", "Réponse citée, comparaison de versions et refus hors sujet."]],
-      id: "demo-rag",
-      links: [["Voir le code", gh + "python_projet_v"]]
-    },
-    {
-      wide: true, acc: "#2456e6", tint: "#e3ebff",
-      kind: "AIOps · Agents · AWS",
-      title: "Un agent DevOps qui répare les incidents.",
-      text: "Sur alarme CloudWatch, l'agent diagnostique avec un LLM sur Amazon Bedrock, fait relire par un second modèle, puis corrige via SSM ou demande une validation humaine sur Slack. Garde-fous, suivi des coûts et indicateurs dans Grafana.",
-      kpi: [["468", "tests automatisés"], ["85 %", "de couverture de code"]],
-      demos: [
-        ["assets/devops-slack.mp4", "assets/devops-slack.jpg", "Alarme CloudWatch, puis diagnostic de l'agent sur Slack."],
-        ["assets/devops-grafana.mp4", "assets/devops-grafana.jpg", "Tableau de bord Grafana : MTTR, groundedness, coûts, garde-fous."]
-      ],
-      id: "demo-devops",
-      links: [["Voir le code", gh + "DevOps-agent"]]
-    }
-  ];
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const still = matchMedia("(prefers-reduced-motion:reduce)");
 
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const isExt = href => /^https?:/.test(href);
-  const link = ([label, href]) =>
-    `<a class="more" href="${esc(href)}"${isExt(href) ? ' target="_blank" rel="noopener"' : ""}>${esc(label)}</a>`;
-
-  const media = p => {
-    const vids = (p.demos || []).map(([src, poster, cap, ratio]) =>
-      `<figure><div class="shot"><video src="${esc(src)}" poster="${esc(poster)}" muted loop playsinline controls preload="none"${ratio ? ` style="aspect-ratio:${esc(ratio)}"` : ""} aria-label="${esc(cap)}"></video></div><figcaption>${esc(cap)}</figcaption></figure>`);
-    if (p.live) vids.push(`<figure><a class="shot" href="${esc(p.live[0])}" target="_blank" rel="noopener"><img src="${esc(p.live[1])}" alt="Aperçu de l'application AI Interior Designer"><span class="play">Ouvrir la démo</span></a><figcaption>${esc(p.live[2])}</figcaption></figure>`);
-    return vids.length ? `<div class="media"${p.id ? ` id="${esc(p.id)}"` : ""}>${vids.join("")}</div>` : "";
-  };
-
-  const tile = p => `
-    <article class="tile${p.wide ? " wide" : ""}" style="--acc:${esc(p.acc)};--tint:${esc(p.tint)}">
-      <span class="kind">${esc(p.kind)}</span>
-      <h3>${esc(p.title)}</h3>
-      <p class="sub">${esc(p.text)}</p>
-      <div class="links">${p.links.map(link).join("")}</div>
-      <div class="kpis">${p.kpi.map(([v, l]) => `<div class="k"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>
-      ${media(p)}
-    </article>`;
-
-  const bento = document.getElementById("bento");
-  if (bento) bento.innerHTML = projects.map(tile).join("");
-
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Bandeau défilant des technologies
-  const colors = ["#e5484d", "#d97706", "#0e9488", "#2456e6", "#6d5ae6"];
-  const tech = ["PyTorch", "YOLO", "LangGraph", "RAG", "MLflow", "DVC", "Docker", "FastAPI", "Amazon Bedrock", "ControlNet", "GitHub Actions", "Terraform", "Spark", "React", "MCP", "LightGBM"];
-  const marq = document.getElementById("marq");
-  if (marq) marq.innerHTML = [...tech, ...tech].map((t, i) => `<span style="--c:${colors[i % colors.length]}">${esc(t)}</span>`).join("");
-
-  // Titre : le début de phrase change toutes les 2,6 s
-  const rot = document.getElementById("rot");
-  const roles = ["Des modèles d'IA", "Des assistants RAG", "Des agents LLM", "Des pipelines MLOps"];
-  let r = 0;
-  if (rot && !calm) setInterval(() => {
-    r = (r + 1) % roles.length;
-    rot.textContent = roles[r];
-    rot.classList.remove("swap"); void rot.offsetWidth; rot.classList.add("swap");
-  }, 2600);
-
-  // Compteurs : la valeur finale est déjà dans le HTML
-  const count = el => {
-    const raw = el.textContent, m = raw.match(/^(\d+(?:[ \u202f]\d{3})*(?:,\d+)?)(.*)$/);
-    if (!m || calm) return;
-    const dec = (m[1].split(",")[1] || "").length;
-    const target = parseFloat(m[1].replace(/[ \u202f]/g, "").replace(",", "."));
-    if (!isFinite(target) || target === 0) return;
-    const fmt = v => v.toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/[\u202f\u00a0]/g, " ");
-    const t0 = performance.now();
-    const step = t => {
-      const k = Math.min(1, (t - t0) / 1200), e = 1 - (1 - k) ** 3;
-      el.textContent = fmt(target * e) + m[2];
-      if (k < 1) requestAnimationFrame(step); else el.textContent = raw;
-    };
-    requestAnimationFrame(step);
-  };
-
-  // Apparition des projets : le contenu reste visible sans JavaScript
-  const tiles = [...document.querySelectorAll(".tile")];
-  if ("IntersectionObserver" in window && !calm) {
-    const seen = new IntersectionObserver(entries => entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      en.target.classList.remove("pre");
-      en.target.querySelectorAll(".k b").forEach(count);
-      seen.unobserve(en.target);
-    }), { threshold: .15 });
-    tiles.forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pre"); seen.observe(el); } });
-    setTimeout(() => tiles.forEach(el => el.classList.remove("pre")), 5000);
-  }
-
-  // Les vidéos des projets se lancent quand elles sont visibles
-  if ("IntersectionObserver" in window && !calm) {
-    const play = new IntersectionObserver(entries => entries.forEach(en => {
-      const v = en.target;
-      if (en.isIntersecting) v.play().catch(() => {}); else v.pause();
-    }), { threshold: .5 });
-    document.querySelectorAll(".shot video").forEach(v => play.observe(v));
-  }
-
-  // La vidéo du haut s'agrandit légèrement au défilement
-  const stage = document.querySelector(".stage");
-  if (stage && !calm) {
-    let ticking = false;
-    const grow = () => {
-      const r = stage.getBoundingClientRect();
-      const t = Math.min(1, Math.max(0, 1 - r.top / innerHeight));
-      stage.style.transform = `scale(${(0.92 + 0.08 * t).toFixed(4)})`;
-      ticking = false;
-    };
-    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(grow); } }, { passive: true });
-    grow();
-  }
-
-  addEventListener("claude:export", e => e.detail.setRows("#bento", projects.map(p => ({
-    Projet: p.title, Domaine: p.kind, Description: p.text,
-    Chiffres: p.kpi.map(k => k.join(" ")).join(" ; "),
-    Liens: p.links.map(l => l[1]).join(" ")
-  }))));
+/* ---------- Projets : un panneau ouvert à la fois ---------- */
+const panels = $$(".p"), phone = matchMedia("(max-width:900px)");
+let stageSeen = false;
+function playOnly() {
+  $$(".p video").forEach(v => {
+    const on = stageSeen && !still.matches && !v.closest("figure").hidden && v.closest(".p").classList.contains("open");
+    if (on) v.play().catch(() => {}); else v.pause();
+  });
 }
+function openPanel(p, force) {
+  const closing = phone.matches && !force && p.classList.contains("open");
+  panels.forEach(q => {
+    const on = q === p && !closing;
+    q.classList.toggle("open", on);
+    $(".strip", q).setAttribute("aria-expanded", on);
+    $(".body", q).inert = !on;
+  });
+  playOnly();
+  if (phone.matches && !closing) p.scrollIntoView({block: "start"});
+}
+panels.forEach(p => {
+  $(".strip", p).onclick = () => openPanel(p);
+  $$(".seg button", p).forEach(b => b.onclick = () => {
+    $$(".seg button", p).forEach(x => x.setAttribute("aria-pressed", x === b));
+    $$("figure", p).forEach((f, i) => f.hidden = i != b.dataset.v);
+    playOnly();
+  });
+});
+$$(".arrows button").forEach(b => b.onclick = () => {
+  const i = panels.findIndex(p => p.classList.contains("open"));
+  openPanel(panels[(i + +b.dataset.d + panels.length) % panels.length], true);
+});
+new IntersectionObserver(e => { stageSeen = e[0].isIntersecting; playOnly(); }, {rootMargin: "-20% 0px"}).observe($(".acc"));
+function fromHash() { const p = panels.find(p => "#" + p.id === location.hash); if (p) openPanel(p, true); }
+addEventListener("hashchange", fromHash); fromHash();
+
+/* ---------- Compétences : filtre par projet ---------- */
+$$(".flt button").forEach(b => b.onclick = () => {
+  const on = b.getAttribute("aria-pressed") !== "true";
+  $$(".flt button").forEach(x => x.setAttribute("aria-pressed", on && x === b));
+  $$(".grp li").forEach(l => l.classList.toggle("off", on && !l.dataset.p.split(" ").includes(b.dataset.k)));
+});
+
+/* ---------- Menu : section courante ---------- */
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  const a = $(`nav a[href="#${e.target.id}"]`);
+  if (a) e.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+}), {rootMargin: "-45% 0px -54% 0px"});
+["profil", "projets", "competences", "contact"].forEach(id => spy.observe(document.getElementById(id)));
+
+/* ---------- Accueil : le prénom en grains de grenade ----------
+   Chaque grain suit un ressort vers sa cible (le prénom, ou l'un des cinq projets)
+   et s'écarte du pointeur. Canvas : près de 800 éléments indépendants, hors de portée du CSS.
+   La boucle s'arrête dès que tout est immobile ou hors écran. */
+(() => {
+  const hero = $(".hero"), cv = $("canvas", hero), cx = cv.getContext("2d"), labels = $$(".labels a"), btn = $("#morph");
+  const colors = [["#ff8fa3","#c4163f","#6a0522"],["#ff7a8a","#a3123a","#53031b"],["#ffb3bd","#e04a66","#8f1535"],
+                  ["#8d5464","#3d0c1d","#170207"],["#ffd9a8","#f2953c","#a84f0b"],["#8fd0b4","#1f6b52","#0a3325"],["#ffe1e7","#f08fa6","#b8405f"]];
+  const sprites = colors.map(([a, b, c]) => {
+    const s = document.createElement("canvas"); s.width = s.height = 96; const g = s.getContext("2d");
+    let r = g.createRadialGradient(36, 32, 4, 48, 48, 46); r.addColorStop(0, a); r.addColorStop(.42, b); r.addColorStop(1, c);
+    g.fillStyle = r; g.beginPath(); g.arc(48, 48, 46, 0, 7); g.fill();
+    r = g.createRadialGradient(56, 76, 0, 56, 76, 26); r.addColorStop(0, a + "88"); r.addColorStop(1, a + "00"); g.fillStyle = r; g.beginPath(); g.arc(48, 48, 45, 0, 7); g.fill();
+    g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.ellipse(34, 27, 9, 5.5, -.6, 0, 7); g.fill();
+    return s;
+  });
+  const clusterColor = [1, 3, 4, 5, 6];
+  let W, H, seeds = [], centers = [], R = 0, map = false, raf = 0, last = 0, spin = 0, spinV = 0, visible = true, px = -1e4, py = -1e4;
+
+  function layout(first) {
+    W = hero.clientWidth; H = hero.clientHeight;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const top = 98, bottom = $(".foot", hero).offsetTop - 44, room = Math.max(160, bottom - top), narrow = W < 760;
+    // le prénom, échantillonné sur une grille hexagonale
+    const o = document.createElement("canvas"); o.width = W; o.height = H; const g = o.getContext("2d", {willReadFrequently: true});
+    g.font = "800 200px Bricolage, sans-serif"; let m = g.measureText("EYA");
+    const mw = m.actualBoundingBoxRight + m.actualBoundingBoxLeft, mh = m.actualBoundingBoxAscent;
+    const size = 200 * Math.min((W - (narrow ? 36 : W * .1)) / mw, room / mh);
+    g.font = `800 ${size}px Bricolage, sans-serif`; m = g.measureText("EYA");
+    const cy = top + room / 2 + m.actualBoundingBoxAscent / 2;
+    g.fillText("EYA", (W - m.actualBoundingBoxRight + m.actualBoundingBoxLeft) / 2, cy);
+    const d = g.getImageData(0, 0, W, H).data, step = size / 23, pts = [];
+    for (let y = 0, k = 0; y < H; y += step * .866, k++) for (let x = (k % 2) * step / 2; x < W; x += step)
+      if (d[((y | 0) * W + (x | 0)) * 4 + 3] > 120) pts.push([x, y]);
+    // les cinq projets, chacun une sphère de grains
+    if (narrow) { R = Math.min(W * .13, (room * .34 - 44) / 2); centers = [[.24,0],[.76,0],[.5,1],[.24,2],[.76,2]].map(([a, b]) => [W * a, top + R + room * .34 * b]); }
+    else { R = Math.min(W * .078, room * .3); centers = [0,1,2,3,4].map(i => [W * (.12 + .19 * i), top + room * (.44 + (i % 2 ? .1 : -.06))]); }
+    labels.forEach((l, i) => { l.style.left = centers[i][0] + "px"; l.style.top = centers[i][1] + R + 12 + "px"; });
+    const old = seeds, per = Math.ceil(pts.length / 5);
+    const order = pts.map((_, i) => i).sort((a, b) => pts[a][0] - pts[b][0]); const rank = []; order.forEach((i, r) => rank[i] = r);
+    seeds = pts.map(([x, y], i) => {
+      const s = old[i] || {x, y, vx: 0, vy: 0, j: Math.random(), c: [0, 1, 1, 0, 2][Math.random() * 5 | 0]};
+      if (first && !still.matches) { s.y = -40 - Math.random() * H * .9 - (H - y) * .3; s.x = x + (Math.random() - .5) * 60; s.wait = x / W * 34 + Math.random() * 22; }
+      const k = Math.min(4, rank[i] / per | 0), n = rank[i] % per, f = Math.acos(1 - 2 * (n + .5) / per), t = n * 2.39996;
+      s.hx = x; s.hy = y; s.r = step * (.5 + s.j * .1); s.k = k; s.kc = clusterColor[k];
+      s.ux = Math.sin(f) * Math.cos(t); s.uy = Math.cos(f); s.uz = Math.sin(f) * Math.sin(t); s.z = 0;
+      if (still.matches) { const q = target(s); s.x = q[0]; s.y = q[1]; }
+      return s;
+    });
+  }
+  function target(s) {
+    if (!map) { s.z = 0; return [s.hx, s.hy, s.r]; }
+    const c = Math.cos(spin), n = Math.sin(spin), X = s.ux * c + s.uz * n, Z = -s.ux * n + s.uz * c, Y = s.uy * .94 - Z * .34; s.z = Z * .94 + s.uy * .34;
+    return [centers[s.k][0] + X * R, centers[s.k][1] + Y * R, R * 1.62 / Math.sqrt(seeds.length / 5) * (1 + s.z * .28)];
+  }
+  function frame(now) {
+    raf = 0; const dt = Math.min(2.2, (now - last) / 16.7 || 1); last = now;
+    spin += spinV * dt; spinV *= Math.pow(.988, dt);
+    const reach = Math.min(110, W * .12), k = .055 * dt, damp = Math.pow(.8, dt); let move = Math.abs(spinV) > .0004;
+    if (!move) spinV = 0;
+    for (const s of seeds) {
+      const [tx, ty, tr] = target(s);
+      if (still.matches) { s.x = tx; s.y = ty; }
+      else if (s.wait > 0) { s.wait -= dt; move = true; }
+      else {
+        let ax = (tx - s.x) * k, ay = (ty - s.y) * k; const dx = s.x - px, dy = s.y - py, q = dx * dx + dy * dy;
+        if (!map && q < reach * reach) { const l = Math.sqrt(q) || 1, f = (1 - l / reach) * 5.5 * dt; ax += dx / l * f; ay += dy / l * f; }
+        s.vx = (s.vx + ax) * damp; s.vy = (s.vy + ay) * damp; s.x += s.vx * dt; s.y += s.vy * dt;
+        if (Math.abs(s.vx) + Math.abs(s.vy) > .04) move = true;
+      }
+      s.dr = s.dr === undefined || still.matches ? tr : s.dr + (tr - s.dr) * .12;
+      if (Math.abs(tr - s.dr) > .1) move = true;
+    }
+    draw(); if (move && visible && !still.matches) wake();
+  }
+  function draw() {
+    cx.clearRect(0, 0, W, H);
+    const list = map ? [...seeds].sort((a, b) => a.z - b.z) : seeds;
+    for (const s of list) { const r = s.dr; cx.drawImage(sprites[map ? s.kc : s.c], s.x - r, s.y - r, r * 2, r * 2); }
+  }
+  function wake() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+  function show(on) {
+    map = on; hero.classList.toggle("map", on); btn.hidden = on;
+    labels.forEach(l => l.tabIndex = on ? 0 : -1); if (on) spinV = .035; last = performance.now(); wake();
+  }
+  // le bouton disparaît après le clic : le focus passe au premier projet dès qu'il est visible
+  btn.onclick = () => { show(true); setTimeout(() => { if (map && document.activeElement === document.body) labels[0].focus({preventScroll: true}); }, 950); };
+  hero.addEventListener("pointermove", e => {
+    const b = hero.getBoundingClientRect(), x = e.clientX - b.left; if (map && px > -1e3) spinV = Math.max(-.05, Math.min(.05, spinV + (x - px) * .0004));
+    px = x; py = e.clientY - b.top; wake();
+  });
+  const away = () => { px = py = -1e4; wake(); };
+  hero.addEventListener("pointerleave", away); hero.addEventListener("pointercancel", away); hero.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") away(); });
+  cv.addEventListener("click", e => {
+    if (!map) return; const b = hero.getBoundingClientRect(), i = centers.findIndex(([x, y]) => Math.hypot(e.clientX - b.left - x, e.clientY - b.top - y) < R * 1.15);
+    if (i >= 0) labels[i].click();
+  });
+  labels.forEach((l, i) => l.addEventListener("click", e => { e.preventDefault(); history.replaceState(null, "", l.hash); openPanel(panels[i], true); (phone.matches ? panels[i] : $("#projets")).scrollIntoView(); }));
+  document.fonts.load("800 200px Bricolage", "EYA").catch(() => {}).then(() => {
+    let first = true;
+    new ResizeObserver(() => { if (!first && hero.clientWidth === W && Math.abs(hero.clientHeight - H) < 90) return; layout(first); first = false; last = performance.now(); wake(); }).observe(hero);
+    new IntersectionObserver(e => { visible = e[0].isIntersecting; if (!visible && map) show(false); last = performance.now(); wake(); }).observe(hero);
+  });
+})();
 </script>
 </body>
 </html>
