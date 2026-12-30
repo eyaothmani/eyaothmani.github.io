@@ -11,7 +11,7 @@
 <style>
 @font-face{font-family:Bricolage;src:url(assets/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
 @font-face{font-family:Instrument;src:url(assets/fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{color-scheme:light;--bg:#FCEFF1;--bg2:#F8DFE4;--card:#FFF9FA;--ink:#2B0713;--soft:#6B4450;--red:#A3123A;--line:#E9C5CD;--gut:max(20px,4vw);--strip:72px;--gap:8px}
+:root{color-scheme:light;--bg:#FCEFF1;--bg2:#F8DFE4;--card:#FFF9FA;--ink:#2B0713;--soft:#6B4450;--red:#A3123A;--line:#E9C5CD;--gut:max(20px,4vw);--strip:68px;--gap:8px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Instrument,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -53,8 +53,7 @@ h1{font-size:clamp(34px,4.6vw,66px)}
 .clip{position:relative;z-index:1;width:16px;height:44px;margin:-10px auto -22px;border-radius:9px;background:linear-gradient(90deg,#8b7b80,#f7f1f2 45%,#9c8a90)}
 .card{position:relative;padding:44px 24px 22px;border-radius:26px;background:var(--ink);color:#FFF4F5;box-shadow:0 26px 50px -18px rgba(75,8,32,.55)}
 .card::before{content:"";position:absolute;top:14px;left:50%;translate:-50% 0;width:58px;height:12px;border-radius:9px;background:var(--bg)}
-.face{width:172px;height:172px;border-radius:50%;display:grid;place-items:center;overflow:hidden;border:4px solid var(--red);background:var(--bg2)}
-.face img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.seed{width:84px;height:84px;border-radius:50%;background:radial-gradient(ellipse 17% 11% at 35% 27%,rgba(255,255,255,.85) 60%,transparent),radial-gradient(circle at 36% 32%,#ff8fa3,#c4163f 45%,#6a0522)}
 .nm{font:700 46px/.92 Bricolage,sans-serif;letter-spacing:-.04em;margin-top:22px}
 .rl{margin-top:12px;line-height:1.35}
 .st{display:flex;justify-content:space-between;margin:20px -24px -22px;padding:14px 24px;background:var(--red);border-radius:0 0 26px 26px;font-weight:600}
@@ -69,13 +68,13 @@ h1{font-size:clamp(34px,4.6vw,66px)}
 .stage{container-type:inline-size}
 .acc{display:flex;gap:var(--gap)}
 .p{flex:0 0 var(--strip);display:flex;overflow:hidden;border-radius:28px;background:var(--c);color:var(--t);transition:flex-basis .55s cubic-bezier(.3,.8,.25,1);scroll-margin-top:96px}
-.p.open{flex-basis:calc(100% - 4*(var(--strip) + var(--gap)))}
+.p.open{flex-basis:calc(100% - 5*(var(--strip) + var(--gap)))}
 .p h3{flex:none;width:var(--strip);display:flex}
 .strip{flex:1;border:0;background:none;color:inherit;padding:26px 0;display:flex;justify-content:center;align-items:flex-start;border-radius:28px}
 .strip span{writing-mode:vertical-rl;rotate:180deg;font:600 21px/1 Bricolage,sans-serif;letter-spacing:-.01em;white-space:nowrap}
 .strip:focus-visible,.p .btn:focus-visible,.p video:focus-visible,.seg button:focus-visible{outline-color:currentColor;outline-offset:-6px}
 .p:not(.open):hover .strip{background:color-mix(in srgb,var(--t) 14%,transparent)}
-.body{flex:none;width:calc(100cqw - 4*(var(--strip) + var(--gap)) - var(--strip));opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.body{flex:none;width:calc(100cqw - 5*(var(--strip) + var(--gap)) - var(--strip));opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .open .body{opacity:1;visibility:visible;transition:opacity .35s .2s,visibility .35s .2s}
 .in{height:100%;padding:34px 36px 32px 8px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:30px 36px}
 .kind{font-size:16px;opacity:.86}
@@ -95,7 +94,7 @@ figcaption{margin-top:12px;font-size:15px;line-height:1.45;opacity:.88}
 .flt{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 20px}
 .flt button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:500}
 .flt button:hover{border-color:var(--ink)}.flt [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.d{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}.pk{background:#A3123A}.co{background:#2B0713}.ai{background:#E8892B}.py{background:#1F5B47}.do{background:#F08FA6}
+.d{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}.pk{background:#A3123A}.co{background:#2B0713}.ai{background:#E8892B}.mg{background:#3B55C4}.py{background:#1F5B47}.do{background:#F08FA6}
 .flt [aria-pressed=true] .co{background:#fff}
 .grp{display:grid;grid-template-columns:minmax(190px,1fr) 3.2fr;gap:20px 40px;padding:28px 0;border-top:1px solid var(--line)}
 .grp h3{font:600 22px/1.2 Bricolage,sans-serif;letter-spacing:-.015em}
@@ -105,14 +104,21 @@ figcaption{margin-top:12px;font-size:15px;line-height:1.45;opacity:.88}
 .grp li.off{opacity:.22}
 
 .path{background:var(--bg2);padding-block:clamp(80px,10vw,150px)}
-.path ol{list-style:none;margin:44px 0 0;padding:0}
-.path li{position:relative;display:grid;grid-template-columns:200px 1fr;gap:88px;padding-bottom:38px}
-.path li::before{content:"";position:absolute;left:233px;top:4px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8fa3,#c4163f 45%,#6a0522);z-index:1}
-.path li:not(:last-child)::after{content:"";position:absolute;left:243px;top:14px;bottom:-14px;width:2px;background:var(--red);opacity:.35}
-.path li:last-child{padding-bottom:0}
+.grpath{display:grid;grid-template-columns:minmax(190px,1fr) 3.2fr;gap:20px 40px;padding:36px 0;border-top:1px solid var(--line)}
+.path h2+.grpath{margin-top:44px}.path .grpath:last-child{padding-bottom:0}
+.grpath h3{font:600 28px/1.1 Bricolage,sans-serif;letter-spacing:-.02em}
+.path ol{list-style:none;margin:0;padding:0}
+.path ol li{position:relative;display:grid;grid-template-columns:150px 1fr;gap:78px;padding-bottom:38px}
+.path ol li::before{content:"";position:absolute;left:178px;top:4px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8fa3,#c4163f 45%,#6a0522);z-index:1}
+.path ol li:not(:last-child)::after{content:"";position:absolute;left:188px;top:14px;bottom:-14px;width:2px;background:var(--red);opacity:.35}
+.path ol li:last-child{padding-bottom:0}
 .when{color:var(--soft);text-align:right;line-height:30px}
-.path h3{font:600 24px/30px Bricolage,sans-serif;letter-spacing:-.02em}
-.path h3+p{margin-top:4px;max-width:62ch}
+.path h4{margin:0;font:600 24px/30px Bricolage,sans-serif;letter-spacing:-.02em}
+.path h4+p{margin-top:4px;max-width:62ch}
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.certs li{padding:22px 24px 24px;border-radius:20px;background:var(--card)}
+.certs .when{text-align:left;color:var(--red);font-weight:600}
+.certs h4{margin-top:4px;text-wrap:balance}
 
 .contact{position:relative;background:var(--red);color:#FFF4F5;padding-block:clamp(90px,12vw,180px) 36px}
 .contact h2{font-size:clamp(44px,8vw,124px);max-width:11ch}
@@ -127,8 +133,9 @@ figcaption{margin-top:12px;font-size:15px;line-height:1.45;opacity:.88}
  .p dl{gap:20px}
 }
 @media (max-width:900px){
- .path li{grid-template-columns:1fr;gap:2px;padding:0 0 32px 42px}.when{text-align:left}
- .path li::before{left:0}.path li:not(:last-child)::after{left:10px}
+ .grpath{grid-template-columns:1fr;gap:22px}.certs{grid-template-columns:1fr}
+ .path ol li{grid-template-columns:1fr;gap:2px;padding:0 0 32px 42px}.when{text-align:left}
+ .path ol li::before{left:0}.path ol li:not(:last-child)::after{left:10px}
  .foot{grid-template-columns:1fr}.lead{font-size:17px}
 
  .foot .btn{padding:0 14px}.foot .btns{gap:8px}
@@ -157,25 +164,25 @@ figcaption{margin-top:12px;font-size:15px;line-height:1.45;opacity:.88}
 <main>
 <section class="hero" id="accueil">
 <canvas aria-hidden="true"></canvas>
-<div class="labels" id="carte"><a href="#parkinson" tabindex="-1">Parkinson</a><a href="#codii" tabindex="-1">Codii</a><a href="#interior" tabindex="-1">AI Interior Designer</a><a href="#python" tabindex="-1">Doc Python</a><a href="#devops" tabindex="-1">Agent DevOps</a></div>
+<div class="labels" id="carte"><a href="#parkinson" tabindex="-1">Parkinson</a><a href="#codii" tabindex="-1">Codii</a><a href="#marge" tabindex="-1">Marge</a><a href="#interior" tabindex="-1">AI Interior Designer</a><a href="#python" tabindex="-1">Doc Python</a><a href="#devops" tabindex="-1">Agent DevOps</a></div>
 <div class="wrap foot">
 <div><h1>Eya Othmani, ingénieure<br>IA &amp; Data Science</h1>
 <p class="lead">Deep learning, assistants RAG, agents LLM et MLOps, du dataset au déploiement.</p></div>
-<div class="btns"><button class="btn" id="morph" type="button">Voir mes cinq projets</button><a class="btn alt" href="#contact">Me contacter</a></div>
+<div class="btns"><button class="btn" id="morph" type="button">Voir mes six projets</button><a class="btn alt" href="#contact">Me contacter</a></div>
 </div>
 </section>
 
 <section class="about" id="profil"><div class="wrap">
 <div><h2>Profil</h2>
 <p class="big">Je construis des projets d’IA complets&nbsp;: les données et le modèle, puis l’API, l’interface, les tests et le déploiement.</p></div>
-<div class="hang" id="badge" role="img" aria-label="Badge avec la photo d’Eya Othmani, élève ingénieure IA &amp; Data Science à Tek-UP">
+<div class="hang" id="badge" role="img" aria-label="Badge d’Eya Othmani, élève ingénieure IA &amp; Data Science à Tek-UP">
 <div class="strap"></div><div class="clip"></div>
-<div class="card"><div class="face"><img src="assets/eya.jpg" width="480" height="480" alt="" draggable="false"></div>
+<div class="card"><div class="seed"></div>
 <p class="nm">Eya<br>Othmani</p><p class="rl">Élève ingénieure<br>IA &amp; Data Science</p>
 <p class="st"><span>Tek-UP</span><span>IA / GenAI</span></p></div>
 </div>
 <dl class="facts">
-<div><dt>Formation</dt><dd>Tek-Up, cycle ingénieur IA &amp; Data Science</dd></div>
+<div><dt>Formation</dt><dd>Tek-UP, cycle ingénieur IA &amp; Data Science</dd></div>
 <div><dt>Année</dt><dd>5e année, 2026-2027</dd></div>
 <div><dt>Recherche</dt><dd>Un poste en IA / GenAI</dd></div>
 </dl>
@@ -200,10 +207,17 @@ figcaption{margin-top:12px;font-size:15px;line-height:1.45;opacity:.88}
 <div class="media"><figure><video controls muted loop playsinline preload="none" width="1920" height="960" poster="assets/codii-demo.jpg" aria-label="Audit, question sur le code, puis vérification d’un PDF de critères. Dépôts de démonstration, réponses du chat et verdicts préparés pour la vidéo."><source src="assets/codii-demo.mp4" type="video/mp4"></video><figcaption>Audit, question sur le code, puis vérification d’un PDF de critères. Dépôts de démonstration, réponses du chat et verdicts préparés pour la vidéo.</figcaption></figure></div>
 <dl><div><dt>92 %</dt><dd>de bons fichiers trouvés sur 38 questions de mise au point, contre 55 % en recherche simple</dd></div><div><dt>134</dt><dd>tests automatisés</dd></div><div><dt>3</dt><dd>dépôts utilisés pour mesurer la recherche</dd></div></dl>
 </div></div></article>
+<article class="p" id="marge" style="--c:#1D2C6E;--t:#F5F7FF">
+<h3><button type="button" class="strip" aria-expanded="false" aria-controls="b-marge"><span>Marge</span></button></h3>
+<div class="body" id="b-marge" inert><div class="in">
+<div class="txt"><p class="kind">IA générative, éducation et full stack</p><p class="tt">Un cours réexpliqué dans la marge du cahier</p><p>Marge transforme un PDF ou un PowerPoint en cours visuel, en vidéo avec une prof animée et en quiz. Pas compris ? Elle réexplique autrement. Compris ? L’étudiant explique avec ses mots, et elle le corrige. FastAPI, Gemini, FAISS, ffmpeg et React.</p><div class="btns"><a class="btn" href="https://github.com/eyaothmani/Marge" target="_blank" rel="noopener">Voir le code</a></div></div>
+<div class="media"><figure><video controls muted loop playsinline preload="none" width="1920" height="1080" poster="assets/marge-demo.jpg" aria-label="Du dépôt du cours au quiz corrigé. Contenu et voix produits par l’application, attentes coupées."><source src="assets/marge-demo.mp4" type="video/mp4"></video><figcaption>Du dépôt du cours au quiz corrigé. Contenu et voix produits par l’application, attentes coupées.</figcaption></figure></div>
+<dl><div><dt>144</dt><dd>tests automatisés, backend et interface</dd></div><div><dt>3</dt><dd>langues : français, anglais et derja tunisienne</dd></div><div><dt>0</dt><dd>service payant</dd></div></dl>
+</div></div></article>
 <article class="p" id="interior" style="--c:#F2A154;--t:#2B0713">
 <h3><button type="button" class="strip" aria-expanded="false" aria-controls="b-interior"><span>AI Interior Designer</span></button></h3>
 <div class="body" id="b-interior" inert><div class="in">
-<div class="txt"><p class="kind">Computer vision et IA générative, en binôme</p><p class="tt">Aménager une pièce à partir d’une photo</p><p>AI Interior Designer : une photo, des dimensions, un style, et trois aménagements géométriquement valides, expliqués, chiffrés et rendus par IA. YOLO-seg fine-tuné sur ADE20K, Depth Anything V2, moteur de contraintes, agent LLM et ControlNet.</p><div class="btns"><a class="btn" href="https://tyler-drag-opened-elephant.trycloudflare.com/" target="_blank" rel="noopener">Essayer la démo</a></div></div>
+<div class="txt"><p class="kind">Computer vision et IA générative, en binôme</p><p class="tt">Aménager une pièce à partir d’une photo</p><p>AI Interior Designer : une photo, des dimensions, un style, et trois aménagements géométriquement valides, expliqués, chiffrés et rendus par IA. YOLO-seg fine-tuné sur ADE20K, Depth Anything V2, moteur de contraintes, agent LLM et ControlNet.</p><div class="btns"><a class="btn" href="https://github.com/eyaothmani/ai-interior-designer" target="_blank" rel="noopener">Voir le code</a><a class="btn" href="https://tyler-drag-opened-elephant.trycloudflare.com/" target="_blank" rel="noopener">Essayer la démo</a></div></div>
 <div class="media"><figure><a href="https://tyler-drag-opened-elephant.trycloudflare.com/" target="_blank" rel="noopener"><img src="assets/aid-live.jpg" width="1280" height="600" loading="lazy" alt="Interface d’AI Interior Designer : photo de la pièce, dimensions, style et budget"></a><figcaption>Application en ligne. Disponible quand le serveur de démo tourne.</figcaption></figure></div>
 <dl><div><dt>0,68</dt><dd>mAP@50 sur le jeu de test</dd></div><div><dt>20 Mo</dt><dd>modèle ONNX FP16, même précision que FP32</dd></div></dl>
 </div></div></article>
@@ -227,20 +241,28 @@ figcaption{margin-top:12px;font-size:15px;line-height:1.45;opacity:.88}
 <section class="skills" id="competences"><div class="wrap">
 <h2>Compétences</h2>
 <p class="intro">Chaque point de couleur correspond à un projet. Choisissez un projet pour voir les outils qu’il utilise.</p>
-<div class="flt" role="group" aria-label="Filtrer les outils par projet"><button type="button" data-k="pk" aria-pressed="false"><i class="d pk"></i>Parkinson</button><button type="button" data-k="co" aria-pressed="false"><i class="d co"></i>Codii</button><button type="button" data-k="ai" aria-pressed="false"><i class="d ai"></i>AI Interior Designer</button><button type="button" data-k="py" aria-pressed="false"><i class="d py"></i>Doc Python</button><button type="button" data-k="do" aria-pressed="false"><i class="d do"></i>Agent DevOps</button></div>
-<div class="grp"><h3>Deep learning et ML</h3><ul><li data-p="pk">PyTorch<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="ai">YOLO<i class="d ai"></i><span class="sr"> (utilisé dans : AI Interior Designer)</span></li><li data-p="pk">GRU et GRU-D<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="ai">Transfer learning<i class="d ai"></i><span class="sr"> (utilisé dans : AI Interior Designer)</span></li><li data-p="">Diffusers</li><li data-p="ai">ControlNet<i class="d ai"></i><span class="sr"> (utilisé dans : AI Interior Designer)</span></li><li data-p="pk">LightGBM<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="pk">scikit-learn<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="pk">statsmodels<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li></ul></div><div class="grp"><h3>GenAI et agents</h3><ul><li data-p="pk co py">LangChain<i class="d pk"></i><i class="d co"></i><i class="d py"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Doc Python)</span></li><li data-p="py do">LangGraph<i class="d py"></i><i class="d do"></i><span class="sr"> (utilisé dans : Doc Python, Agent DevOps)</span></li><li data-p="pk co py">RAG<i class="d pk"></i><i class="d co"></i><i class="d py"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Doc Python)</span></li><li data-p="pk">FAISS<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="co py">ChromaDB<i class="d co"></i><i class="d py"></i><span class="sr"> (utilisé dans : Codii, Doc Python)</span></li><li data-p="py">MCP<i class="d py"></i><span class="sr"> (utilisé dans : Doc Python)</span></li><li data-p="py do">Amazon Bedrock<i class="d py"></i><i class="d do"></i><span class="sr"> (utilisé dans : Doc Python, Agent DevOps)</span></li><li data-p="co">Gemini<i class="d co"></i><span class="sr"> (utilisé dans : Codii)</span></li><li data-p="">LoRA et PEFT</li></ul></div><div class="grp"><h3>MLOps et DevOps</h3><ul><li data-p="pk">MLflow<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="pk">DVC<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="pk co do">Docker<i class="d pk"></i><i class="d co"></i><i class="d do"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Agent DevOps)</span></li><li data-p="pk co py do">GitHub Actions<i class="d pk"></i><i class="d co"></i><i class="d py"></i><i class="d do"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Doc Python, Agent DevOps)</span></li><li data-p="do">SonarQube<i class="d do"></i><span class="sr"> (utilisé dans : Agent DevOps)</span></li><li data-p="do">Terraform<i class="d do"></i><span class="sr"> (utilisé dans : Agent DevOps)</span></li><li data-p="do">AWS Lambda<i class="d do"></i><span class="sr"> (utilisé dans : Agent DevOps)</span></li><li data-p="do">DynamoDB<i class="d do"></i><span class="sr"> (utilisé dans : Agent DevOps)</span></li><li data-p="do">SSM<i class="d do"></i><span class="sr"> (utilisé dans : Agent DevOps)</span></li><li data-p="pk">S3<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li></ul></div><div class="grp"><h3>Données et applications</h3><ul><li data-p="pk co ai py do">Python<i class="d pk"></i><i class="d co"></i><i class="d ai"></i><i class="d py"></i><i class="d do"></i><span class="sr"> (utilisé dans : Parkinson, Codii, AI Interior Designer, Doc Python, Agent DevOps)</span></li><li data-p="">SQL</li><li data-p="">Spark</li><li data-p="">Cassandra</li><li data-p="">Oracle</li><li data-p="pk co do">FastAPI<i class="d pk"></i><i class="d co"></i><i class="d do"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Agent DevOps)</span></li><li data-p="co">React et Vite<i class="d co"></i><span class="sr"> (utilisé dans : Codii)</span></li><li data-p="py">Streamlit<i class="d py"></i><span class="sr"> (utilisé dans : Doc Python)</span></li></ul></div>
+<div class="flt" role="group" aria-label="Filtrer les outils par projet"><button type="button" data-k="pk" aria-pressed="false"><i class="d pk"></i>Parkinson</button><button type="button" data-k="co" aria-pressed="false"><i class="d co"></i>Codii</button><button type="button" data-k="mg" aria-pressed="false"><i class="d mg"></i>Marge</button><button type="button" data-k="ai" aria-pressed="false"><i class="d ai"></i>AI Interior Designer</button><button type="button" data-k="py" aria-pressed="false"><i class="d py"></i>Doc Python</button><button type="button" data-k="do" aria-pressed="false"><i class="d do"></i>Agent DevOps</button></div>
+<div class="grp"><h3>Deep learning et ML</h3><ul><li data-p="pk">PyTorch<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="ai">YOLO<i class="d ai"></i><span class="sr"> (utilisé dans : AI Interior Designer)</span></li><li data-p="pk">GRU et GRU-D<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="ai">Transfer learning<i class="d ai"></i><span class="sr"> (utilisé dans : AI Interior Designer)</span></li><li data-p="">Diffusers</li><li data-p="ai">ControlNet<i class="d ai"></i><span class="sr"> (utilisé dans : AI Interior Designer)</span></li><li data-p="pk">LightGBM<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="pk">scikit-learn<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="pk">statsmodels<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li></ul></div><div class="grp"><h3>GenAI et agents</h3><ul><li data-p="pk co py">LangChain<i class="d pk"></i><i class="d co"></i><i class="d py"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Doc Python)</span></li><li data-p="py do">LangGraph<i class="d py"></i><i class="d do"></i><span class="sr"> (utilisé dans : Doc Python, Agent DevOps)</span></li><li data-p="pk co mg py">RAG<i class="d pk"></i><i class="d co"></i><i class="d mg"></i><i class="d py"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Marge, Doc Python)</span></li><li data-p="pk mg">FAISS<i class="d pk"></i><i class="d mg"></i><span class="sr"> (utilisé dans : Parkinson, Marge)</span></li><li data-p="co py">ChromaDB<i class="d co"></i><i class="d py"></i><span class="sr"> (utilisé dans : Codii, Doc Python)</span></li><li data-p="py">MCP<i class="d py"></i><span class="sr"> (utilisé dans : Doc Python)</span></li><li data-p="py do">Amazon Bedrock<i class="d py"></i><i class="d do"></i><span class="sr"> (utilisé dans : Doc Python, Agent DevOps)</span></li><li data-p="co mg">Gemini<i class="d co"></i><i class="d mg"></i><span class="sr"> (utilisé dans : Codii, Marge)</span></li><li data-p="">LoRA et PEFT</li></ul></div><div class="grp"><h3>MLOps et DevOps</h3><ul><li data-p="pk">MLflow<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="pk">DVC<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li><li data-p="pk co mg do">Docker<i class="d pk"></i><i class="d co"></i><i class="d mg"></i><i class="d do"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Marge, Agent DevOps)</span></li><li data-p="pk co mg py do">GitHub Actions<i class="d pk"></i><i class="d co"></i><i class="d mg"></i><i class="d py"></i><i class="d do"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Marge, Doc Python, Agent DevOps)</span></li><li data-p="do">SonarQube<i class="d do"></i><span class="sr"> (utilisé dans : Agent DevOps)</span></li><li data-p="do">Terraform<i class="d do"></i><span class="sr"> (utilisé dans : Agent DevOps)</span></li><li data-p="do">AWS Lambda<i class="d do"></i><span class="sr"> (utilisé dans : Agent DevOps)</span></li><li data-p="do">DynamoDB<i class="d do"></i><span class="sr"> (utilisé dans : Agent DevOps)</span></li><li data-p="do">SSM<i class="d do"></i><span class="sr"> (utilisé dans : Agent DevOps)</span></li><li data-p="pk">S3<i class="d pk"></i><span class="sr"> (utilisé dans : Parkinson)</span></li></ul></div><div class="grp"><h3>Données et applications</h3><ul><li data-p="pk co mg ai py do">Python<i class="d pk"></i><i class="d co"></i><i class="d mg"></i><i class="d ai"></i><i class="d py"></i><i class="d do"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Marge, AI Interior Designer, Doc Python, Agent DevOps)</span></li><li data-p="">SQL</li><li data-p="">Spark</li><li data-p="">Cassandra</li><li data-p="">Oracle</li><li data-p="pk co mg do">FastAPI<i class="d pk"></i><i class="d co"></i><i class="d mg"></i><i class="d do"></i><span class="sr"> (utilisé dans : Parkinson, Codii, Marge, Agent DevOps)</span></li><li data-p="co mg">React et Vite<i class="d co"></i><i class="d mg"></i><span class="sr"> (utilisé dans : Codii, Marge)</span></li><li data-p="py">Streamlit<i class="d py"></i><span class="sr"> (utilisé dans : Doc Python)</span></li></ul></div>
 </div></section>
 
 <section class="path" id="parcours"><div class="wrap">
 <h2>Parcours</h2>
+<div class="grpath"><h3>Formation</h3>
 <ol>
-<li><p class="when">2024 – aujourd’hui</p><div><h3>Tek-UP University, Ariana</h3><p>Cycle ingénieur en Data Science et IA.</p></div></li>
-<li><p class="when">Juin – août 2026</p><div><h3>Smartovate, Londres</h3><p>Stage IA / DevOps : un agent qui diagnostique et corrige les incidents AWS.</p></div></li>
-<li><p class="when">Juin – août 2025</p><div><h3>Elite Council Consulting, Nabeul</h3><p>Stage full-stack et IA : une plateforme de formation avec quiz adaptatif et certificats vérifiables.</p></div></li>
-<li><p class="when">Févr. – mai 2024</p><div><h3>Elite Council Consulting</h3><p>Stage de fin de licence : une application qui présélectionne les candidatures.</p></div></li>
-<li><p class="when">2021 – 2024</p><div><h3>ISET Béja</h3><p>Licence en informatique.</p></div></li>
-<li><p class="when">2024 et 2025</p><div><h3>Certifications</h3><p>Oracle Cloud Infrastructure AI Foundations Associate et NVIDIA Getting Started with Deep Learning.</p></div></li>
-</ol>
+<li><p class="when">2024 – aujourd’hui</p><div><h4>Tek-UP University, Ariana</h4><p>Cycle ingénieur en Data Science et IA.</p></div></li>
+<li><p class="when">2021 – 2024</p><div><h4>ISET Béja</h4><p>Licence en informatique.</p></div></li>
+</ol></div>
+<div class="grpath"><h3>Stages</h3>
+<ol>
+<li><p class="when">Juin – août 2026</p><div><h4>Smartovate, Londres</h4><p>Stage IA / DevOps : un agent qui diagnostique et corrige les incidents AWS.</p></div></li>
+<li><p class="when">Juin – août 2025</p><div><h4>Elite Council Consulting, Nabeul</h4><p>Stage full-stack et IA : une plateforme de formation avec quiz adaptatif et certificats vérifiables.</p></div></li>
+<li><p class="when">Févr. – mai 2024</p><div><h4>Elite Council Consulting</h4><p>Stage de fin de licence : une application qui présélectionne les candidatures.</p></div></li>
+</ol></div>
+<div class="grpath"><h3>Certifications</h3>
+<ul class="certs">
+<li><p class="when">Oracle</p><h4>Oracle Cloud Infrastructure AI Foundations Associate</h4></li>
+<li><p class="when">NVIDIA</p><h4>Getting Started with Deep Learning</h4></li>
+</ul></div>
 </div></section>
 </main>
 <footer class="contact" id="contact"><div class="wrap">
@@ -325,13 +347,13 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
 ["profil", "projets", "competences", "parcours", "contact"].forEach(id => spy.observe(document.getElementById(id)));
 
 /* ---------- Accueil : le prénom en grains de grenade ----------
-   Chaque grain suit un ressort vers sa cible (le prénom, ou l'un des cinq projets)
+   Chaque grain suit un ressort vers sa cible (le prénom, ou l'un des six projets)
    et s'écarte du pointeur. Canvas : près de 800 éléments indépendants, hors de portée du CSS.
    La boucle s'arrête dès que tout est immobile ou hors écran. */
 (() => {
   const hero = $(".hero"), cv = $("canvas", hero), cx = cv.getContext("2d"), labels = $$(".labels a"), btn = $("#morph");
   const colors = [["#ff8fa3","#c4163f","#6a0522"],["#ff7a8a","#a3123a","#53031b"],["#ffb3bd","#e04a66","#8f1535"],
-                  ["#8d5464","#3d0c1d","#170207"],["#ffd9a8","#f2953c","#a84f0b"],["#8fd0b4","#1f6b52","#0a3325"],["#ffe1e7","#f08fa6","#b8405f"]];
+                  ["#8d5464","#3d0c1d","#170207"],["#ffd9a8","#f2953c","#a84f0b"],["#8fd0b4","#1f6b52","#0a3325"],["#ffe1e7","#f08fa6","#b8405f"],["#9fb0ff","#2f46a8","#101b4d"]];
   const sprites = colors.map(([a, b, c]) => {
     const s = document.createElement("canvas"); s.width = s.height = 96; const g = s.getContext("2d");
     let r = g.createRadialGradient(36, 32, 4, 48, 48, 46); r.addColorStop(0, a); r.addColorStop(.42, b); r.addColorStop(1, c);
@@ -340,7 +362,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
     g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.ellipse(34, 27, 9, 5.5, -.6, 0, 7); g.fill();
     return s;
   });
-  const clusterColor = [1, 3, 4, 5, 6];
+  const clusterColor = [1, 3, 7, 4, 5, 6];
   let W, H, seeds = [], centers = [], R = 0, map = false, raf = 0, last = 0, spin = 0, spinV = 0, visible = true, px = -1e4, py = -1e4;
 
   function layout(first) {
@@ -359,16 +381,16 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
     const d = g.getImageData(0, 0, W, H).data, step = size / 23, pts = [];
     for (let y = 0, k = 0; y < H; y += step * .866, k++) for (let x = (k % 2) * step / 2; x < W; x += step)
       if (d[((y | 0) * W + (x | 0)) * 4 + 3] > 120) pts.push([x, y]);
-    // les cinq projets, chacun une sphère de grains
-    if (narrow) { R = Math.min(W * .13, (room * .34 - 44) / 2); centers = [[.24,0],[.76,0],[.5,1],[.24,2],[.76,2]].map(([a, b]) => [W * a, top + R + room * .34 * b]); }
-    else { R = Math.min(W * .078, room * .3); centers = [0,1,2,3,4].map(i => [W * (.12 + .19 * i), top + room * (.44 + (i % 2 ? .1 : -.06))]); }
+    // les six projets, chacun une sphère de grains
+    if (narrow) { R = Math.min(W * .13, (room * .34 - 56) / 2); centers = [[.27,0],[.73,0],[.27,1],[.73,1],[.27,2],[.73,2]].map(([a, b]) => [W * a, top + R + room * .34 * b]); }
+    else { R = Math.min(W * .066, room * .3); centers = [0,1,2,3,4,5].map(i => [W * (.1 + .16 * i), top + room * (.44 + (i % 2 ? .1 : -.06))]); }
     labels.forEach((l, i) => { l.style.left = centers[i][0] + "px"; l.style.top = centers[i][1] + R + 12 + "px"; });
-    const old = seeds, per = Math.ceil(pts.length / 5);
+    const old = seeds, per = Math.ceil(pts.length / 6);
     const order = pts.map((_, i) => i).sort((a, b) => pts[a][0] - pts[b][0]); const rank = []; order.forEach((i, r) => rank[i] = r);
     seeds = pts.map(([x, y], i) => {
       const s = old[i] || {x, y, vx: 0, vy: 0, j: Math.random(), c: [0, 1, 1, 0, 2][Math.random() * 5 | 0]};
       if (first && !still.matches) { s.y = -40 - Math.random() * H * .9 - (H - y) * .3; s.x = x + (Math.random() - .5) * 60; s.wait = x / W * 34 + Math.random() * 22; }
-      const k = Math.min(4, rank[i] / per | 0), n = rank[i] % per, f = Math.acos(1 - 2 * (n + .5) / per), t = n * 2.39996;
+      const k = Math.min(5, rank[i] / per | 0), n = rank[i] % per, f = Math.acos(1 - 2 * (n + .5) / per), t = n * 2.39996;
       s.hx = x; s.hy = y; s.r = step * (.5 + s.j * .1); s.k = k; s.kc = clusterColor[k];
       s.ux = Math.sin(f) * Math.cos(t); s.uy = Math.cos(f); s.uz = Math.sin(f) * Math.sin(t); s.z = 0;
       if (still.matches) { const q = target(s); s.x = q[0]; s.y = q[1]; }
@@ -378,7 +400,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
   function target(s) {
     if (!map) { s.z = 0; return [s.hx, s.hy, s.r]; }
     const c = Math.cos(spin), n = Math.sin(spin), X = s.ux * c + s.uz * n, Z = -s.ux * n + s.uz * c, Y = s.uy * .94 - Z * .34; s.z = Z * .94 + s.uy * .34;
-    return [centers[s.k][0] + X * R, centers[s.k][1] + Y * R, R * 1.62 / Math.sqrt(seeds.length / 5) * (1 + s.z * .28)];
+    return [centers[s.k][0] + X * R, centers[s.k][1] + Y * R, R * 1.62 / Math.sqrt(seeds.length / 6) * (1 + s.z * .28)];
   }
   function frame(now) {
     raf = 0; const dt = Math.min(2.2, (now - last) / 16.7 || 1); last = now;
